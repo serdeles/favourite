@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — FAVOURITE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-auth" data-active-icon="user">
+
+  <!-- ОБЩИЕ БЛОКИ (вставляются из partials.js) -->
+  <div data-include="header"></div>
+  <div data-include="overlayMenu"></div>
+  <div data-include="overlayCatalog"></div>
+  <div data-include="modalPartner"></div>
+  <div data-include="modalLogin"></div>
+  <div data-include="modalEmployee"></div>
+  <div data-include="modalConfirm"></div>
+  <div data-include="modalCartEmpty"></div>
+
+  <main class="profile-page">
+    <div class="container">
+
+      <!-- ===== ЗАГОЛОВОК КОМПАНИИ ===== -->
+      <section class="profile-head">
+        <div class="profile-head__stars" aria-label="Рейтинг 3 из 5">
+          <span class="profile-head__star is-on">★</span>
+          <span class="profile-head__star is-on">★</span>
+          <span class="profile-head__star is-on">★</span>
+          <span class="profile-head__star">★</span>
+          <span class="profile-head__star">★</span>
+        </div>
+        <h1 class="profile-head__title">ООО «ТРУБА ШАТАЛ»</h1>
+        <p class="profile-head__line">г. Москва, ул. Инструментальная, д. 15, стр. 3</p>
+        <p class="profile-head__line">
+          Тел.: 495 123-45-67 <span class="profile-head__sep">|</span>
+          <a href="mailto:info@truba-shatal.ru" class="profile-link">info@truba-shatal.ru</a>
+        </p>
+        <p class="profile-head__line">ИНН / КПП: 7701234567 / 771001001</p>
+      </section>
+
+      <!-- ===== КЛИЕНТ / ПОСТАВЩИК ===== -->
+      <section class="profile-parties">
+        <!-- Клиент -->
+        <div class="profile-party">
+          <h2 class="profile-subtitle">Клиент</h2>
+          <div class="party-table" data-employees>
+            <div class="party-table__head">
+              <span>Имя и должность</span>
+              <span>Контакты</span>
+              <span class="party-table__center">Рассылка</span>
+              <span class="party-table__center">Удалить</span>
+            </div>
+
+            <div class="party-row">
+              <div class="party-row__name">
+                <b>Иванов Иван</b>
+                <span>Директор по закупкам</span>
+              </div>
+              <div class="party-row__contacts">
+                <span>+7 (916) 123-45-67</span>
+                <a href="mailto:ivanov@mail.ru" class="profile-link">ivanov@mail.ru</a>
+              </div>
+              <label class="profile-check party-table__center">
+                <input type="checkbox" checked>
+                <span class="profile-check__box"></span>
+              </label>
+              <div class="party-table__center">
+                <button type="button" class="party-del js-del-employee" aria-label="Удалить">−</button>
+              </div>
+            </div>
+
+            <div class="party-row">
+              <div class="party-row__name">
+                <b>Петрова Мария</b>
+                <span>Менеджер по закупкам</span>
+              </div>
+              <div class="party-row__contacts">
+                <span>+7 (916) 123-45-67</span>
+                <a href="mailto:petrova@mail.ru" class="profile-link">petrova@mail.ru</a>
+              </div>
+              <label class="profile-check party-table__center">
+                <input type="checkbox">
+                <span class="profile-check__box"></span>
+              </label>
+              <div class="party-table__center">
+                <button type="button" class="party-del js-del-employee" aria-label="Удалить">−</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="profile-btn js-add-employee">+ Добавить сотрудника</button>
+        </div>
+
+        <!-- Поставщик -->
+        <div class="profile-party">
+          <h2 class="profile-subtitle">Поставщик</h2>
+          <div class="party-table">
+            <div class="party-table__head party-table__head--supplier">
+              <span>Персональный менеджер</span>
+              <span class="party-table__right">Контакты</span>
+            </div>
+            <div class="party-row party-row--supplier">
+              <div class="party-row__name">
+                <b>Сергеев Сергей</b>
+                <span>Руководитель отдела продаж</span>
+              </div>
+              <div class="party-row__contacts party-row__contacts--right">
+                <span>+7 (916) 123-45-67</span>
+                <a href="mailto:sergeev@mail.ru" class="profile-link">sergeev@mail.ru</a>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="profile-btn profile-btn--right" download>Скачать прайс-лист (26.07.2026)</a>
+        </div>
+      </section>
+
+      <!-- ===== ФИНАНСЫ ===== -->
+      <section class="profile-section">
+        <h2 class="profile-section__title">Финансы</h2>
+        <div class="profile-parties">
+          <div class="profile-party">
+            <h3 class="profile-subtitle">Общая информация</h3>
+            <div class="kv-list">
+              <div class="kv-row"><span class="kv-row__key">Кредитный лимит:</span><span class="kv-row__val">2 500 000 ₽ (отсрочка 30 дней)</span></div>
+              <div class="kv-row"><span class="kv-row__key">Просроченная задолженность:</span><span class="kv-row__val">0.00 ₽</span></div>
+              <div class="kv-row"><span class="kv-row__key">Ближайший платеж:</span><span class="kv-row__val">Счет №3-10289 от 23.07.2026<br>1 240 000 ₽ (до 26.08.2024)</span></div>
+            </div>
+          </div>
+
+          <div class="profile-party">
+            <h3 class="profile-subtitle">Акт сверки</h3>
+            <div class="reconcile">
+              <span class="reconcile__label">Выберите период:</span>
+              <div class="reconcile__row">
+                <span class="reconcile__prefix">С</span>
+                <select class="profile-select" data-day-from></select>
+                <select class="profile-select" data-month-from></select>
+                <select class="profile-select" data-year-from></select>
+                <span class="reconcile__prefix">по</span>
+                <select class="profile-select" data-day-to></select>
+                <select class="profile-select" data-month-to></select>
+                <select class="profile-select" data-year-to></select>
+                <button type="button" class="profile-btn">Сформировать</button>
+              </div>
+              <div class="reconcile__line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ЗАКАЗЫ ===== -->
+      <section class="profile-section">
+        <h2 class="profile-section__title">Заказы</h2>
+
+       <div class="active-filters" data-active-filters hidden>
+          <button type="button" class="active-filters__reset" data-reset-all>Сбросить фильтры</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table data-table--orders" data-orders-table>
+            <thead>
+              <tr>
+                <th>№ заказа</th>
+                <th class="is-sortable" data-col="date">Дата</th>
+                <th class="is-sortable" data-col="sum">Сумма с НДС</th>
+                <th class="is-sortable" data-col="status">Статус заказа</th>
+                <th class="is-sortable" data-col="payment">Статус оплаты</th>
+                <th class="is-sortable" data-col="term">Срок оплаты</th>
+                <th>Документы</th>
+              </tr>
+            </thead>
+            <tbody data-orders-body>
+              <tr data-date="2026-07-20" data-sum="1500000" data-status="Отгружен" data-payment="Просрочен" data-term="2026-08-19">
+                <td data-label="№ заказа">3-10380</td>
+                <td data-label="Дата">20.07.2026</td>
+                <td data-label="Сумма с НДС">1 500 000 ₽</td>
+                <td data-label="Статус заказа">Отгружен</td>
+                <td data-label="Статус оплаты"><span class="pay pay--overdue">Просрочен</span></td>
+                <td data-label="Срок оплаты">до 19.08.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button><button class="doc">Счет-фактура</button><button class="doc">ТТН</button></div></td>
+              </tr>
+              <tr data-date="2026-08-15" data-sum="2340000" data-status="Счет выставлен" data-payment="Ожидает оплаты" data-term="2026-09-11">
+                <td data-label="№ заказа">3-10370</td>
+                <td data-label="Дата">15.08.2026</td>
+                <td data-label="Сумма с НДС">2 340 000 ₽</td>
+                <td data-label="Статус заказа">Счет выставлен</td>
+                <td data-label="Статус оплаты">Ожидает оплаты</td>
+                <td data-label="Срок оплаты">до 11.09.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button></div></td>
+              </tr>
+              <tr data-date="2026-07-28" data-sum="1850000" data-status="На сборке" data-payment="Частично оплачен" data-term="2026-08-20">
+                <td data-label="№ заказа">3-10289</td>
+                <td data-label="Дата">28.07.2026</td>
+                <td data-label="Сумма с НДС">1 850 000 ₽</td>
+                <td data-label="Статус заказа">На сборке</td>
+                <td data-label="Статус оплаты"><span class="pay pay--partial">Частично оплачен</span></td>
+                <td data-label="Срок оплаты">до 20.08.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button></div></td>
+              </tr>
+              <tr data-date="2026-08-01" data-sum="3200000" data-status="Счет выставлен" data-payment="Ожидает оплаты" data-term="2026-08-30">
+                <td data-label="№ заказа">3-10365</td>
+                <td data-label="Дата">01.08.2026</td>
+                <td data-label="Сумма с НДС">3 200 000 ₽</td>
+                <td data-label="Статус заказа">Счет выставлен</td>
+                <td data-label="Статус оплаты">Ожидает оплаты</td>
+                <td data-label="Срок оплаты">до 30.08.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button></div></td>
+              </tr>
+              <tr data-date="2026-08-12" data-sum="620000" data-status="Счет выставлен" data-payment="Ожидает оплаты" data-term="2026-08-31">
+                <td data-label="№ заказа">3-10345</td>
+                <td data-label="Дата">12.08.2026</td>
+                <td data-label="Сумма с НДС">620 000 ₽</td>
+                <td data-label="Статус заказа">Счет выставлен</td>
+                <td data-label="Статус оплаты">Ожидает оплаты</td>
+                <td data-label="Срок оплаты">до 31.08.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button></div></td>
+              </tr>
+              <tr data-date="2026-07-30" data-sum="810000" data-status="На сборке" data-payment="Частично оплачен" data-term="2026-08-15">
+                <td data-label="№ заказа">3-10340</td>
+                <td data-label="Дата">30.07.2026</td>
+                <td data-label="Сумма с НДС">810 000 ₽</td>
+                <td data-label="Статус заказа">На сборке</td>
+                <td data-label="Статус оплаты"><span class="pay pay--partial">Частично оплачен</span></td>
+                <td data-label="Срок оплаты">до 15.08.2026</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button></div></td>
+              </tr>
+              <tr data-date="2026-07-25" data-sum="1230450" data-status="Отгружен" data-payment="Оплачен" data-term="">
+                <td data-label="№ заказа">3-10330</td>
+                <td data-label="Дата">25.07.2026</td>
+                <td data-label="Сумма с НДС">1 230 450 ₽</td>
+                <td data-label="Статус заказа">Отгружен</td>
+                <td data-label="Статус оплаты"><span class="pay pay--paid">Оплачен 05.08.2026</span></td>
+                <td data-label="Срок оплаты">—</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button><button class="doc">Счет-фактура</button><button class="doc">ТТН</button></div></td>
+              </tr>
+              <tr data-date="2026-07-18" data-sum="2340000" data-status="Доставлен" data-payment="Оплачен" data-term="">
+                <td data-label="№ заказа">3-10320</td>
+                <td data-label="Дата">18.07.2026</td>
+                <td data-label="Сумма с НДС">2 340 000 ₽</td>
+                <td data-label="Статус заказа">Доставлен</td>
+                <td data-label="Статус оплаты"><span class="pay pay--paid">Оплачен 16.08.2026</span></td>
+                <td data-label="Срок оплаты">—</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button><button class="doc">Счет-фактура</button><button class="doc">ТТН</button></div></td>
+              </tr>
+              <tr data-date="2026-07-17" data-sum="2340000" data-status="Доставлен" data-payment="Оплачен" data-term="">
+                <td data-label="№ заказа">3-10310</td>
+                <td data-label="Дата">17.07.2026</td>
+                <td data-label="Сумма с НДС">2 340 000 ₽</td>
+                <td data-label="Статус заказа">Доставлен</td>
+                <td data-label="Статус оплаты"><span class="pay pay--paid">Оплачен 18.08.2026</span></td>
+                <td data-label="Срок оплаты">—</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button><button class="doc">Счет-фактура</button><button class="doc">ТТН</button></div></td>
+              </tr>
+              <tr data-date="2026-07-10" data-sum="2340000" data-status="Доставлен" data-payment="Оплачен" data-term="">
+                <td data-label="№ заказа">3-10305</td>
+                <td data-label="Дата">10.07.2026</td>
+                <td data-label="Сумма с НДС">2 340 000 ₽</td>
+                <td data-label="Статус заказа">Доставлен</td>
+                <td data-label="Статус оплаты"><span class="pay pay--paid">Оплачен 15.07.2026</span></td>
+                <td data-label="Срок оплаты">—</td>
+                <td data-label="Документы"><div class="docs"><button class="doc">Счет</button><button class="doc">Счет-фактура</button><button class="doc">ТТН</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="profile-more">
+          <button type="button" class="profile-btn" data-load-more="orders">Загрузить еще</button>
+        </div>
+      </section>
+
+      <!-- ===== РЕКВИЗИТЫ ===== -->
+      <section class="profile-section">
+        <h2 class="profile-section__title">Реквизиты</h2>
+        <div class="profile-parties">
+          <div class="profile-party">
+            <h3 class="profile-subtitle">Клиент</h3>
+            <div class="kv-list kv-list--req">
+              <div class="kv-row"><span class="kv-row__key">Наименование организации</span><span class="kv-row__val">ООО «Труба Шатал»</span></div>
+              <div class="kv-row"><span class="kv-row__key">ИНН</span><span class="kv-row__val">7715987654</span></div>
+              <div class="kv-row"><span class="kv-row__key">КПП</span><span class="kv-row__val">771501001</span></div>
+              <div class="kv-row"><span class="kv-row__key">Юридический адрес</span><span class="kv-row__val">г. Москва, ул. Инструментальная, д. 15, стр. 3</span></div>
+              <div class="kv-row"><span class="kv-row__key">Телефон</span><span class="kv-row__val">+7 495 222-33-44</span></div>
+              <div class="kv-row"><span class="kv-row__key">Р/с</span><span class="kv-row__val">40702810123450012345</span></div>
+              <div class="kv-row"><span class="kv-row__key">Банк</span><span class="kv-row__val">ПАО «Сбербанк»</span></div>
+              <div class="kv-row"><span class="kv-row__key">БИК</span><span class="kv-row__val">044525225</span></div>
+              <div class="kv-row"><span class="kv-row__key">К/с</span><span class="kv-row__val">30101810400000000225</span></div>
+              <div class="kv-row"><span class="kv-row__key">Генеральный директор</span><span class="kv-row__val">Петров Петр Петрович</span></div>
+            </div>
+          </div>
+
+          <div class="profile-party">
+            <h3 class="profile-subtitle">Поставщик</h3>
+            <div class="kv-list kv-list--req">
+              <div class="kv-row"><span class="kv-row__key">Наименование организации</span><span class="kv-row__val">ООО «Оптторг»</span></div>
+              <div class="kv-row"><span class="kv-row__key">ИНН</span><span class="kv-row__val">7715987654</span></div>
+              <div class="kv-row"><span class="kv-row__key">КПП</span><span class="kv-row__val">771501001</span></div>
+              <div class="kv-row"><span class="kv-row__key">Юридический адрес</span><span class="kv-row__val">108814, Россия, г. Москва, вн. тер. г. муниципальный округ Коммунарка, Калужское ш., 24-й км, д. 1, стр. 1, помещ. 1Н/6</span></div>
+              <div class="kv-row"><span class="kv-row__key">Телефон</span><span class="kv-row__val">+7 495 135-82-72</span></div>
+              <div class="kv-row"><span class="kv-row__key">Р/с</span><span class="kv-row__val">40702810123450012345</span></div>
+              <div class="kv-row"><span class="kv-row__key">Банк</span><span class="kv-row__val">ПАО «Сбербанк»</span></div>
+              <div class="kv-row"><span class="kv-row__key">БИК</span><span class="kv-row__val">044525225</span></div>
+              <div class="kv-row"><span class="kv-row__key">К/с</span><span class="kv-row__val">30101810400000000225</span></div>
+              <div class="kv-row"><span class="kv-row__key">Генеральный директор</span><span class="kv-row__val">Михайлов Михаил Александрович</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ДОСТУП И БЕЗОПАСНОСТЬ ===== -->
+      <section class="profile-section">
+        <h2 class="profile-section__title">Доступ и безопасность</h2>
+        <p class="profile-lastlogin">Последний вход: 23.07.2026 в 14:23 (IP: 192.168.1.100, Chrome)</p>
+        <h3 class="profile-log-title">Журнал действий</h3>
+
+        <div class="table-wrap">
+          <table class="data-table data-table--log">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>IP-адрес</th>
+                <th>Операции</th>
+              </tr>
+            </thead>
+            <tbody data-log-body>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Загружен документ: ТТН №Т-10345 по заказу 3-10345</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Сформирован счет №10370</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Вход в систему</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Выход из системы</td></tr>
+                           <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Удалено из корзины (BS-221, 2 шт.)</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Добавлено в избранное (IN-003)</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Вход в систему</td></tr>
+              <tr><td data-label="Дата">15.08.2026</td><td data-label="Время">11:30 (МСК)</td><td data-label="IP-адрес">192.168.1.100</td><td data-label="Операции">Выход из системы</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="profile-more">
+          <button type="button" class="profile-btn" data-load-more="log">Загрузить еще</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <div data-include="footer"></div>
+
+  <!-- SCRIPTS (порядок как на всех страницах проекта) -->
+  <script src="js/utils.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/overlays.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/sliders.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/discount.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

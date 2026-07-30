@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAVOURITE — Главная страница</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ОБЩИЕ БЛОКИ (вставляются из partials.js) -->
+<div data-include="header"></div>
+<div data-include="overlayMenu"></div>
+<div data-include="overlayCatalog"></div>
+<div data-include="modalPartner"></div>
+<div data-include="modalLogin"></div>
+<div data-include="modalCartEmpty"></div>
+
+<main>
+  <!-- SLIDER -->
+  <section class="slider">
+    <div class="container">
+      <div class="slider__wrapper">
+        <div class="slider__track">
+          <div class="slider__slide"><img src="images/img1.jpg" alt="Слайд 1"></div>
+          <div class="slider__slide"><img src="images/img2.jpg" alt="Слайд 2"></div>
+          <div class="slider__slide"><img src="images/img3.jpg" alt="Слайд 3"></div>
+          <div class="slider__slide"><img src="images/img4.jpg" alt="Слайд 4"></div>
+        </div>
+        <div class="slider__bullets"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НОВИНКИ -->
+  <section class="products">
+    <div class="container">
+      <h2 class="products__title">Новинки</h2>
+      <div class="products__banner">
+        <img src="images/img2.jpg" alt="">
+      </div>
+      <div class="products__row">
+        <div class="products__promo--slider">
+          <div class="promo-slider">
+            <div class="promo-slider__slide active"><img src="images/promo1.jpg" alt=""></div>
+            <div class="promo-slider__slide"><img src="images/promo2.jpg" alt=""></div>
+            <div class="promo-slider__slide"><img src="images/promo3.jpg" alt=""></div>
+          </div>
+        </div>
+        <div class="products__cards">
+
+          <div class="product-card">
+  <div class="product-card__img">
+    <img src="images/img7.jpg" alt="Поршневой безмасляный компрессор" loading="lazy">
+  </div>
+  <div class="product-card__model">DC NB21 PROMO</div>
+  <div class="product-card__title">
+    <a href="product.html">Поршневой безмасляный компрессор</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">8 490 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card" data-discount="25">
+  <div class="product-card__img">
+     <img src="images/img8.jpg" alt="Точильный станок" loading="lazy">
+  </div>
+   <div class="product-card__model">BG 125/200</div>
+  <div class="product-card__title">
+    <a href="product.html">Точильный станок</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">12 990 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-card__img">
+     <img src="images/img9.jpg" alt="Набор пневмоинструмента из 5 предметов" loading="lazy">
+  </div>
+   <div class="product-card__model">AC 5 KIT</div>
+  <div class="product-card__title">
+    <a href="product.html">Набор пневмоинструмента из 5 предметов</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">3 250 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ХИТЫ ПРОДАЖ -->
+  <section class="products products--hits">
+    <div class="container">
+      <h2 class="products__title">Хиты продаж</h2>
+      <div class="products__banner">
+        <img src="images/img3.jpg" alt="">
+      </div>
+      <div class="products__row">
+        <div class="products__cards">
+        
+      <div class="product-card" data-discount="10">
+  <div class="product-card__img">
+    <img src="images/img7.jpg" alt="Поршневой безмасляный компрессор" loading="lazy">
+  </div>
+  <div class="product-card__model">DC NB21 PROMO</div>
+  <div class="product-card__title">
+    <a href="product.html">Поршневой безмасляный компрессор</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">8 490 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-card__img">
+     <img src="images/img8.jpg" alt="Точильный станок" loading="lazy">
+  </div>
+   <div class="product-card__model">BG 125/200</div>
+  <div class="product-card__title">
+    <a href="product.html">Точильный станок</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">12 990 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-card__img">
+     <img src="images/img9.jpg" alt="Набор пневмоинструмента из 5 предметов" loading="lazy">
+  </div>
+   <div class="product-card__model">AC 5 KIT</div>
+  <div class="product-card__title">
+    <a href="product.html">Набор пневмоинструмента из 5 предметов</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">3 250 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+        </div>
+        <div class="products__promo products__promo--slider">
+          <div class="promo-slider">
+            <div class="promo-slider__slide"><img src="images/promo2.jpg" alt="Промо 2"></div>
+            <div class="promo-slider__slide"><img src="images/promo3.jpg" alt="Промо 3"></div>
+            <div class="promo-slider__slide"><img src="images/promo1.jpg" alt="Промо 1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕЗОННЫЕ ПРЕДЛОЖЕНИЯ -->
+  <section class="products">
+    <div class="container">
+      <h2 class="products__title">Сезонные предложения</h2>
+      <div class="products__banner">
+        <img src="images/img4.jpg" alt="">
+      </div>
+      <div class="products__row">
+        <div class="products__promo products__promo--slider">
+          <div class="promo-slider">
+            <div class="promo-slider__slide"><img src="images/promo3.jpg" alt="Промо 3"></div>
+            <div class="promo-slider__slide"><img src="images/promo1.jpg" alt="Промо 1"></div>
+            <div class="promo-slider__slide"><img src="images/promo2.jpg" alt="Промо 2"></div>
+          </div>
+        </div>
+        <div class="products__cards">
+         
+        <div class="product-card">
+  <div class="product-card__img">
+    <img src="images/img7.jpg" alt="Поршневой безмасляный компрессор" loading="lazy">
+  </div>
+  <div class="product-card__model">DC NB21 PROMO</div>
+  <div class="product-card__title">
+    <a href="product.html">Поршневой безмасляный компрессор</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">8 490 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="product-card__img">
+     <img src="images/img8.jpg" alt="Точильный станок" loading="lazy">
+  </div>
+   <div class="product-card__model">BG 125/200</div>
+  <div class="product-card__title">
+    <a href="product.html">Точильный станок</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">12 990 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+
+<div class="product-card" data-discount="5">
+  <div class="product-card__img">
+     <img src="images/img9.jpg" alt="Набор пневмоинструмента из 5 предметов" loading="lazy">
+  </div>
+   <div class="product-card__model">AC 5 KIT</div>
+  <div class="product-card__title">
+    <a href="product.html">Набор пневмоинструмента из 5 предметов</a>
+  </div>
+  <div class="product-card__price">
+    <span class="product-card__price-current">3 250 ₽</span>
+  </div>
+  <div class="product-card__buttons">
+    <button class="product-card__btn--price" type="button">
+      <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+      <span class="btn-text--auth">В КОРЗИНУ</span>
+      <span class="btn-text--added">В КОРЗИНЕ</span>
+    </button>
+    <button class="product-card__btn--like" aria-label="В избранное">
+      <img src="images/heart-white.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</div>
+      
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О БРЕНДЕ -->
+  <section class="about">
+    <div class="container">
+      <h2 class="about__title">О&nbsp;бренде</h2>
+      <div class="about__wrapper">
+        <div class="about__text">
+          <p>Favourite&nbsp;— это не&nbsp;просто поставщик инструмента, а&nbsp;стратегический партнер в&nbsp;оптимизации ключевых операционных показателей. Бренд предлагает комплексные решения для строительных бригад, монтажных компаний, мебельных и&nbsp;ремонтных мастерских, где надежность оборудования напрямую влияет на&nbsp;выполнение планов, себестоимость работ и&nbsp;репутацию подрядчика.</p>
+          <p>Взаимодействие строится на&nbsp;логистической и&nbsp;сервисной экосистеме, адаптированной под корпоративных клиентов. Это включает гибкие условия поставок, консолидированные заказы, программы лояльности для постоянных партнеров и&nbsp;разветвленную сервисную сеть с&nbsp;приоритетным обслуживанием.</p>
+        </div>
+        <div class="about__buttons">
+          <button class="about__btn" type="button">Скачать презентацию</button>
+          <button class="about__btn" type="button">Скачать каталог [PDF]</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАТЬ ПАРТНЕРОМ -->
+  <section class="partners-cards">
+    <div class="container">
+      <h2 class="partners-cards__title">Стать партнером</h2>
+      <div class="partners-cards__grid">
+        <div class="partner-card partner-card--green">
+          <h3>Актуальные цены</h3>
+          <p>После авторизации на&nbsp;сайте вы&nbsp;увидите закупочные и&nbsp;рекомендованные розничные цены, которые обновляются в&nbsp;реальном времени</p>
+        </div>
+        <div class="partner-card partner-card--green">
+          <h3>Заказ на&nbsp;сайте</h3>
+          <p>Все заявки оформляются онлайн, товар резервируется под вас на&nbsp;складе после согласования с&nbsp;менеджером</p>
+        </div>
+        <div class="partner-card partner-card--green">
+          <h3>Рекламная поддержка</h3>
+          <p>Мы&nbsp;всегда готовы помочь партнерам в&nbsp;привлечении клиентов. Наш отдел маркетинга предоставит все необходимые рекламные материалы</p>
+        </div>
+        <div class="partner-card partner-card--green">
+          <h3>Персональный менеджер</h3>
+          <p>За&nbsp;каждым партнером закрепляется персональный менеджер. Задавайте ему любые вопросы и&nbsp;уточняйте детали по&nbsp;своим заказам</p>
+        </div>
+        <div class="partner-card partner-card--green">
+          <h3>ЭДО</h3>
+          <p>Автоматический документооборот по&nbsp;всей отчетности</p>
+        </div>
+        <div class="partner-card partner-card--black">
+          <h3>Заполните анкету</h3>
+          <p>Для начала сотрудничества с&nbsp;нами вам необходимо заполнить анкету. После обработки данных с&nbsp;вами свяжется менеджер, который расскажет о&nbsp;дальнейших шагах</p>
+          <button class="partner-card__btn partner-card__btn--green js-open-partner-modal" type="button">Стать партнером</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПАРТНЕРЫ -->
+  <section class="partners">
+    <div class="partners-fullwidth">
+      <h2 class="partners__title">Наши партнеры</h2>
+      <div class="partners__marquee">
+        <div class="partners__track">
+          <div class="partner-logo"><img src="images/abk.svg" alt="abk"></div>
+          <div class="partner-logo"><img src="images/big.svg" alt="big"></div>
+          <div class="partner-logo"><img src="images/bel.svg" alt="bel"></div>
+          <div class="partner-logo"><img src="images/ast.svg" alt="ast"></div>
+          <div class="partner-logo"><img src="images/glav.svg" alt="glav"></div>
+          <div class="partner-logo"><img src="images/por.svg" alt="por"></div>
+          <div class="partner-logo"><img src="images/region.svg" alt="region"></div>
+          <div class="partner-logo"><img src="images/abk.svg" alt="abk"></div>
+          <div class="partner-logo"><img src="images/big.svg" alt="big"></div>
+          <div class="partner-logo"><img src="images/bel.svg" alt="bel"></div>
+          <div class="partner-logo"><img src="images/ast.svg" alt="ast"></div>
+          <div class="partner-logo"><img src="images/glav.svg" alt="glav"></div>
+          <div class="partner-logo"><img src="images/por.svg" alt="por"></div>
+          <div class="partner-logo"><img src="images/region.svg" alt="region"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<!-- SCRIPTS -->
+<script src="js/utils.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/sliders.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/discount.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
