@@ -591,7 +591,11 @@ button {
 .header__search input[type=search]::-webkit-search-decoration,
 .header__search input[type=search]::-webkit-search-cancel-button,
 .header__search input[type=search]::-webkit-search-results-button,
-.header__search input[type=search]::-webkit-search-results-decoration {
+.header__search input[type=search]::-webkit-search-results-decoration,
+.overlay-menu__search input[type=search]::-webkit-search-decoration,
+.overlay-menu__search input[type=search]::-webkit-search-cancel-button,
+.overlay-menu__search input[type=search]::-webkit-search-results-button,
+.overlay-menu__search input[type=search]::-webkit-search-results-decoration {
   -webkit-appearance: none;
   appearance: none;
   display: none;
@@ -599,7 +603,9 @@ button {
 
 /* Edge / IE */
 .header__search input[type=search]::-ms-clear,
-.header__search input[type=search]::-ms-reveal {
+.header__search input[type=search]::-ms-reveal,
+.overlay-menu__search input[type=search]::-ms-clear,
+.overlay-menu__search input[type=search]::-ms-reveal {
   display: none;
   width: 0;
   height: 0;
@@ -4756,6 +4762,11 @@ body.is-auth .fav-head__excel {
   display: none;
 }
 
+/* Форма поиска внутри оверлей-меню — только для мобильной/планшетной версий */
+.overlay-menu__search {
+  display: none;
+}
+
 /* ============================================
    OVERLAY CATALOG
 ============================================ */
@@ -4933,6 +4944,59 @@ body.is-auth .fav-head__excel {
     width: 14px;
     height: 14px;
   }
+  /* Поле поиска в оверлей-меню (≤480).
+     Позиционируем абсолютно — nav НЕ сдвигается, расстояние иконки→меню
+     остаётся прежним. Форма «висит» на 50px выше начала меню.
+     Верх меню = 15 (padding) + 180 (margin-top nav) = 195px.
+     На 50px выше и с учётом высоты формы 44px: 195 - 50 - 44 = 101px. */
+  .overlay-menu__search {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 101px;
+    height: 44px;
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    z-index: 2;
+  }
+  .overlay-menu__search input {
+    width: 100%;
+    height: 100%;
+    padding: 0 46px 0 14px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--black);
+  }
+  .overlay-menu__search input::placeholder {
+    color: var(--gray);
+  }
+  .overlay-menu__search input:focus {
+    outline: none;
+  }
+  .overlay-menu__search-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+  }
+  .overlay-menu__search-icon img {
+    width: 20px;
+    height: 20px;
+  }
+  .overlay-menu__search-icon:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: -2px;
+  }
   .overlay-menu__nav {
     display: block;
     margin-top: 180px;
@@ -5082,12 +5146,12 @@ body.is-auth .fav-head__excel {
 @media (min-width: 481px) and (max-width: 1023px) {
   .overlay-menu {
     display: block;
-    top: 0;
+    top: 120px;
     left: auto;
     right: 0;
     width: 420px;
     max-width: 85%;
-    height: 100%;
+    height: calc(100% - 120px);
     background: var(--black);
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -5142,9 +5206,61 @@ body.is-auth .fav-head__excel {
     width: 16px;
     height: 16px;
   }
+  /* Поле поиска в оверлей-меню (481–1023).
+     Абсолютное позиционирование — nav не сдвигается.
+     Верх меню = 20 (padding) + 120 (margin-top nav) = 140px.
+     На 50px выше и с учётом высоты формы 44px: 140 - 50 - 44 = 46px. */
+  .overlay-menu__search {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 30px;
+    right: 30px;
+    top: 96px;
+    height: 44px;
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    z-index: 2;
+  }
+  .overlay-menu__search input {
+    width: 100%;
+    height: 100%;
+    padding: 0 46px 0 14px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--black);
+  }
+  .overlay-menu__search input::placeholder {
+    color: var(--gray);
+  }
+  .overlay-menu__search input:focus {
+    outline: none;
+  }
+  .overlay-menu__search-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+  }
+  .overlay-menu__search-icon img {
+    width: 20px;
+    height: 20px;
+  }
+  .overlay-menu__search-icon:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: -2px;
+  }
   .overlay-menu__nav {
     display: block;
-    margin-top: 120px;
+    margin-top: 170px;
     padding: 0;
   }
   .overlay-menu__nav a {
