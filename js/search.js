@@ -1,7 +1,8 @@
 /* =========================================================
-   search.js — автодополнение в поле поиска шапки + страница
+   search.js — автодополнение в поле поиска шапки + поле поиска
+   внутри оверлей-меню (мобильный/планшет) + страница
    результатов (search.html). Подключать после utils.js,
-   после partials.js (нужен готовый DOM шапки).
+   после partials.js (нужен готовый DOM шапки/оверлея).
    ========================================================= */
 window.App = window.App || {};
 
@@ -78,10 +79,16 @@ App.search = {
     }[c]));
   },
 
-  /* ---------- Автодополнение в шапке ---------- */
+  /* ---------- Автодополнение (шапка + оверлей-меню) ---------- */
   initSuggest() {
-    const form = App.$('.header__search');
-    if (!form) return;
+    // Инициализируем ВСЕ формы поиска: десктопную в шапке
+    // и мобильную/планшетную внутри оверлей-меню.
+    const forms = App.$$('.header__search, .overlay-menu__search');
+    forms.forEach(form => this.bindForm(form));
+  },
+
+  // Навешивает логику автодополнения на одну конкретную форму
+  bindForm(form) {
     const input = App.$('input[type="search"]', form);
     const box   = App.$('[data-search-suggest]', form);
     if (!input || !box) return;
@@ -141,16 +148,16 @@ App.search = {
       if (items[i]) go(items[i]);
     });
 
-    // Сабмит формы
+    // Сабмит формы (в т.ч. клик по иконке-лупе)
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const v = input.value.trim();
       if (v.length) go(v);
     });
 
-    // Клик вне формы — закрыть
+    // Клик вне этой формы — закрыть её дропдаун
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.header__search')) this.close(box);
+      if (!form.contains(e.target)) this.close(box);
     });
   },
 
