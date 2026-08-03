@@ -1,0 +1,46 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+// ── Функция fluid() ──────────────────────────────
+// Заменяет твою ручную формулу clamp.
+// fluid(15px, 20px) => clamp(15px, calc(...), 20px)
+// по умолчанию диапазон 1024–1920, но можно задать свой.
+@function fluid($min, $max, $from: $fluid-min, $to: $fluid-max) {
+  $min-num: math.div($min, 1px);
+  $max-num: math.div($max, 1px);
+  $from-num: math.div($from, 1px);
+  $to-num: math.div($to, 1px);
+  $diff: $max-num - $min-num;
+  $range: $to-num - $from-num;
+
+  @return clamp(
+    #{$min},
+    calc(#{$min} + #{$diff} * (100vw - #{$from}) / #{$range}),
+    #{$max}
+  );
+}
+
+// ── Миксины медиазапросов ────────────────────────
+@mixin mobile {                       // ≤480
+  @media (max-width: $bp-mobile) { @content; }
+}
+@mixin tablet {                       // 481–768
+  @media (min-width: $bp-tablet-min) and (max-width: $bp-tablet) { @content; }
+}
+@mixin laptop {                       // 769–1023
+  @media (min-width: $bp-laptop-min) and (max-width: $bp-laptop) { @content; }
+}
+@mixin desktop-fluid {                // 1024–1919 (твой главный "резиновый" диапазон)
+  @media (max-width: $bp-wide) { @content; }
+}
+
+// Произвольный диапазон, когда нужны нестандартные границы
+@mixin between($min, $max) {
+  @media (min-width: $min) and (max-width: $max) { @content; }
+}
+@mixin upto($max) {
+  @media (max-width: $max) { @content; }
+}
+@mixin from($min) {
+  @media (min-width: $min) { @content; }
+}

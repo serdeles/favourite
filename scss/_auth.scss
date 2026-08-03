@@ -1,0 +1,204 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   СОСТОЯНИЕ АВТОРИЗАЦИИ
+   Гость (по умолчанию): цены/скидки скрыты, бейджи скрыты.
+   body.is-auth: цены/скидки/бейджи показаны, раскладка карточки под цену.
+============================================ */
+
+/* ---- Бейдж на иконке шапки ---- */
+.header__icon-btn,
+.overlay-menu__icon-btn { position: relative; }
+
+.header__badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    box-sizing: content-box;
+    pointer-events: none;
+}
+
+body:not(.is-auth) [data-user-badge] { display: none; }
+.header__badge--hidden { display: none; }
+
+/* ---- Цена и скидка: видны только в auth ---- */
+.product-card__price,
+.product-card__discount { display: none; }
+body.is-auth .product-card__price { display: flex; }
+
+
+/* ---- Текст кнопки цены: три состояния ----
+   гость → «УЗНАТЬ ЦЕНУ»
+   auth  → «В КОРЗИНУ»
+   auth + .is-added → «В КОРЗИНЕ» */
+.product-card__btn--price .btn-text--auth,
+.product-card__btn--price .btn-text--added { display: none; }
+
+body.is-auth .product-card__btn--price .btn-text--guest { display: none; }
+body.is-auth .product-card__btn--price .btn-text--auth { display: inline; }
+
+body.is-auth .product-card__btn--price.is-added .btn-text--auth { display: none; }
+body.is-auth .product-card__btn--price.is-added .btn-text--added { display: inline; }
+
+/* ============================================
+   КАРТОЧКА В AUTH — раскладка низа под цену
+   (габариты 270/480 не трогаем)
+============================================ */
+.product-card__discount {
+    display: none;
+    position: absolute;
+    top: 5.5cqw;
+    left: 5.5cqw;
+    z-index: 3;
+    height: 8.9cqw;
+    padding: 0 3cqw;
+    background: var(--green);
+    color: var(--white);
+    font-size: 5.2cqw;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+}
+body.is-auth .product-card__discount { display: inline-flex; }
+
+/* Модель и название поднимаем, освобождая место под цену */
+body.is-auth .product-card__model {
+    margin-top: calc(7.4cqw - 10px);
+}
+body.is-auth .product-card__title {
+    margin-top: 1.5cqw;
+    margin-bottom: calc(13cqw + 3cqw + 14.8cqw + 5.5cqw + 6px);
+}
+
+/* Цена: над кнопками */
+.product-card__price {
+    position: absolute;
+    left: 5.5cqw;
+    right: 5.5cqw;
+    bottom: calc(20.3cqw + 3cqw);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2cqw;
+    z-index: 2;
+}
+.product-card__price-current {
+    font-size: 13cqw;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+.product-card__price-old {
+    font-size: 5.9cqw;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--gray);
+    text-decoration: line-through;
+    white-space: nowrap;
+}
+
+/* ============================================
+   КНОПКА «В КОРЗИНУ» → «В КОРЗИНЕ» (нажата)
+============================================ */
+.product-card__btn--price.is-added,
+.product-actions .product-card__btn--price.is-added { background: var(--green); }
+.product-card__btn--price.is-added:hover,
+.product-actions .product-card__btn--price.is-added:hover { background: var(--green); }
+
+/* Кнопка Партнёр / Выход */
+.header__partner-auth  { display: none; }
+body.is-auth {
+  .header__partner-guest { display: none; }
+  .header__partner-auth  { display: inline; }
+}
+
+/* ============================================
+   КУРСОР ИКОНОК КОРЗИНЫ / ИЗБРАННОГО / ПРОФИЛЯ
+   Корзина и избранное — <a> без href → UA-стиль cursor:default.
+   Форсируем pointer ВЕЗДЕ, КРОМЕ страницы этого раздела.
+============================================ */
+
+/* --- КОРЗИНА --- */
+/* pointer на всех страницах, кроме cart (data-active-icon="cart") */
+body:not([data-active-icon="cart"]) .header__icon-btn--cart,
+body:not([data-active-icon="cart"]) .overlay-menu__icon-btn--cart {
+  cursor: pointer !important;
+}
+
+/* --- ИЗБРАННОЕ --- */
+/* pointer на всех страницах, кроме fav (data-active-icon="fav").
+   Работает и для гостя, и для авторизованного. */
+body:not([data-active-icon="fav"]) .header__icon-btn--fav,
+body:not([data-active-icon="fav"]) .overlay-menu__icon-btn--fav {
+  cursor: pointer !important;
+}
+
+/* Активная иконка ПРОФИЛЯ (страница profile.html):
+   зелёная, НЕ кликается, курсор обычный, ховера нет.
+   Распространяем и на иконку в мобильном меню. */
+body[data-active-icon="user"] .header__icon-btn--user,
+body[data-active-icon="user"] .overlay-menu__icon-btn--user {
+  background: var(--green);
+  cursor: default !important;
+  pointer-events: none;
+}
+/* глушим ховер (серый кружок в меню / interactive-миксин) */
+body[data-active-icon="user"] .header__icon-btn--user:hover,
+body[data-active-icon="user"] .overlay-menu__icon-btn--user:hover {
+  background: var(--green);
+}
+
+/* Активная иконка КОРЗИНЫ (страница cart.html):
+   зелёная, НЕ кликается, курсор обычный.
+   Правило распространяем и на иконку в мобильном меню. */
+body[data-active-icon="cart"] .header__icon-btn--cart,
+body[data-active-icon="cart"] .overlay-menu__icon-btn--cart {
+  background: var(--green);
+  cursor: default !important;
+  pointer-events: none;
+}
+/* глушим ховер корзины на её странице (в т.ч. серый→зелёный в меню) */
+body[data-active-icon="cart"] .header__icon-btn--cart:hover,
+body[data-active-icon="cart"] .overlay-menu__icon-btn--cart:hover {
+  background: var(--green);
+}
+
+/* Активная иконка ИЗБРАННОГО (страница fav.html):
+   зелёная, НЕ кликается, курсор обычный, ховера нет.
+   Поведение одинаковое для гостя и авторизованного. */
+body[data-active-icon="fav"] .header__icon-btn--fav,
+body[data-active-icon="fav"] .overlay-menu__icon-btn--fav {
+  background: var(--green);
+  cursor: default !important;
+  pointer-events: none;
+}
+/* глушим ховер (interactive-миксин / серый кружок задают hover-фон) */
+body[data-active-icon="fav"] .header__icon-btn--fav:hover,
+body[data-active-icon="fav"] .overlay-menu__icon-btn--fav:hover {
+  background: var(--green);
+}
+
+/* На активной иконке раздела бейдж-кружок не нужен */
+body[data-active-icon="user"] .header__icon-btn--user [data-user-badge],
+body[data-active-icon="user"] .overlay-menu__icon-btn--user [data-user-badge],
+body[data-active-icon="fav"]  .header__icon-btn--fav  [data-fav-badge],
+body[data-active-icon="fav"]  .overlay-menu__icon-btn--fav [data-fav-badge],
+body[data-active-icon="cart"] .header__icon-btn--cart [data-cart-badge],
+body[data-active-icon="cart"] .overlay-menu__icon-btn--cart [data-cart-badge] {
+  display: none;
+}
+
+/* Гость: корзина и избранное — «болванки», ховер работает
+   (клик обрабатывается в JS: корзина у гостя молчит, избранное — модалка). */
+body:not(.is-auth) .header__icon-btn--cart,
+body:not(.is-auth) .overlay-menu__icon-btn--cart,
+body:not(.is-auth) .header__icon-btn--fav,
+body:not(.is-auth) .overlay-menu__icon-btn--fav {
+  pointer-events: auto;
+}

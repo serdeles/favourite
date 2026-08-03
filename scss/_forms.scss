@@ -1,0 +1,32 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================================
+   ГЛОБАЛЬНЫЕ ПРАВИЛА ФОРМ И ССЫЛОК
+   Подключается в style.scss ПОСЛЕДНИМ, чтобы перекрыть частные.
+============================================================ */
+
+/* ---- (1) Все зелёные ссылки — подчёркнутые ---- */
+.contacts-head__link,
+.policy__link,
+.modal__policy-link,
+.modal__forgot-link,
+.footer__email,
+.shop-card__mail,
+.profile-link {
+  text-decoration: underline;
+}
+
+/* profile-link на hover уже подчёркнут — оставляем как есть,
+   базовое состояние теперь тоже подчёркнуто (правило выше). */
+
+
+/* ---- (2) Плейсхолдер исчезает при фокусе (клике) во всех формах ---- */
+input::placeholder,
+textarea::placeholder {
+  transition: opacity var(--transition-fast);
+}
+
+input:focus::placeholder,
+textarea:focus::placeholder {
+  opacity: 0;
+}

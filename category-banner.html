@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAVOURITE — Категория с баннером</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ОБЩИЕ БЛОКИ (вставляются из partials.js) -->
+<div data-include="header"></div>
+<div data-include="overlayMenu"></div>
+<div data-include="overlayCatalog"></div>
+<div data-include="modalPartner"></div>
+<div data-include="modalLogin"></div>
+<div data-include="modalFilters"></div>
+<div data-include="modalCartEmpty"></div>
+
+<main class="catalog-page">
+  <div class="container">
+
+    <!-- ЗАГОЛОВОК -->
+    <div class="catalog-head">
+      <a href="categories.html" class="catalog-head__all">ВСЕ КАТЕГОРИИ</a>
+      <h1 class="catalog-head__title">Дрели, шуруповерты, миксеры, перфораторы</h1>
+    </div>
+
+    <button type="button" class="filters-toggle" data-filters-toggle>Фильтры</button>
+
+    <!-- КОНТЕНТ: ФИЛЬТРЫ + КАРТОЧКИ -->
+    <div class="catalog-layout">
+
+      <!-- ФИЛЬТРЫ -->
+      <aside class="filters">
+        <form class="filters__form" id="filtersForm">
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Линейка</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Favourite</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Favourite Online</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Favourite Prof</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Категория</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Дрели-шуруповерты</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Дрели</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Перфораторы</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Гайковерты</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Миксеры</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Тип</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Аккумуляторный</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Сетевой</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Система</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">OBS</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">USB</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Съемный патрон</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Да</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Нет</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group__title">Наличие удара</h3>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Да</span></label>
+            <label class="filter-check"><input type="checkbox"><span class="filter-check__box"></span><span class="filter-check__text">Нет</span></label>
+          </div>
+
+          <!-- СЛАЙДЕР МОЩНОСТИ -->
+          <div class="filter-group">
+            <h3 class="filter-group__title">Мощность</h3>
+            <div class="range" id="powerRange"
+                 data-min="100" data-max="7000" data-step="10" data-unit="Вт">
+              <div class="range__inputs">
+                <label class="range__field">
+                  <span class="range__label">от</span>
+                  <span class="range__value">
+                    <input class="range__input" type="text" inputmode="numeric" data-role="from" value="100">
+                    <span class="range__unit">Вт</span>
+                  </span>
+                </label>
+                <label class="range__field">
+                  <span class="range__label">до</span>
+                  <span class="range__value">
+                    <input class="range__input" type="text" inputmode="numeric" data-role="to" value="7000">
+                    <span class="range__unit">Вт</span>
+                  </span>
+                </label>
+              </div>
+              <div class="range__slider">
+                <div class="range__rail"></div>
+                <div class="range__fill" data-role="fill"></div>
+                <button type="button" class="range__thumb" data-role="thumb-from" aria-label="Мин. мощность"></button>
+                <button type="button" class="range__thumb" data-role="thumb-to" aria-label="Макс. мощность"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- КНОПКИ -->
+          <div class="filters__buttons">
+            <button class="filters__apply" type="submit">Применить фильтр</button>
+            <button class="filters__reset" type="reset">Сбросить всё</button>
+          </div>
+
+        </form>
+      </aside>
+
+      <!-- КАРТОЧКИ -->
+      <div class="catalog-products">
+
+      <!-- БАННЕР: сверху, по ширине колонки карточек.
+     ≤768 — мобильная версия картинки, >768 — десктопная. -->
+<div class="catalog-banner">
+  <picture>
+    <source media="(max-width: 768px)" srcset="images/sample-banner-mob.jpg">
+    <img src="images/sample-banner.jpg" alt="Баннер категории" loading="lazy">
+  </picture>
+</div>
+
+        <div class="products__cards products__cards--catalog" data-section="catalog">
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/002.jpg" alt="Дрель ударная" loading="lazy"></div>
+            <div class="product-card__model">FID 850</div>
+            <div class="product-card__title"><a href="product.html">Дрель ударная</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">4 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/004.jpg" alt="Миксер строительный" loading="lazy"></div>
+            <div class="product-card__model">FMX 1600</div>
+            <div class="product-card__title"><a href="product.html">Миксер строительный</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">7 350 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card" data-discount="15">
+            <div class="product-card__img"><img src="images/category/001.jpg" alt="Дрель-шуруповёрт аккумуляторная" loading="lazy"></div>
+            <div class="product-card__model">FDD 18 Li</div>
+            <div class="product-card__title"><a href="product.html">Дрель-шуруповёрт аккумуляторная</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">8 490 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/003.jpg" alt="Перфоратор SDS-Plus" loading="lazy"></div>
+            <div class="product-card__model">FRH 26 SE</div>
+            <div class="product-card__title"><a href="product.html">Перфоратор SDS-Plus</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">6 790 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/006.jpg" alt="Мотобур бензиновый" loading="lazy"></div>
+            <div class="product-card__model">FMB 52</div>
+            <div class="product-card__title"><a href="product.html">Мотобур бензиновый</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">13 490 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/004.jpg" alt="Гайковёрт ударный аккумуляторный" loading="lazy"></div>
+            <div class="product-card__model">FIW 18 Li</div>
+            <div class="product-card__title"><a href="product.html">Гайковёрт ударный аккумуляторный</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">9 250 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/002.jpg" alt="Дрель безударная" loading="lazy"></div>
+            <div class="product-card__model">FDR 750</div>
+            <div class="product-card__title"><a href="product.html">Дрель безударная</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">3 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card" data-discount="20">
+            <div class="product-card__img"><img src="images/category/005.jpg" alt="Миксер двухшпиндельный" loading="lazy"></div>
+            <div class="product-card__model">FMX 1800 D</div>
+            <div class="product-card__title"><a href="product.html">Миксер двухшпиндельный</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">11 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/003.jpg" alt="Перфоратор SDS-Max" loading="lazy"></div>
+            <div class="product-card__model">FRH 40 DE</div>
+            <div class="product-card__title"><a href="product.html">Перфоратор SDS-Max</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">18 500 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/001.jpg" alt="Шуруповёрт сетевой" loading="lazy"></div>
+            <div class="product-card__model">FSD 600</div>
+            <div class="product-card__title"><a href="product.html">Шуруповёрт сетевой</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">2 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/004.jpg" alt="Гайковёрт сетевой" loading="lazy"></div>
+            <div class="product-card__model">FIW 1000</div>
+            <div class="product-card__title"><a href="product.html">Гайковёрт сетевой</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">7 890 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/006.jpg" alt="Перфоратор аккумуляторный OBS" loading="lazy"></div>
+            <div class="product-card__model">OBS 18 RH</div>
+            <div class="product-card__title"><a href="product.html">Перфоратор аккумуляторный OBS</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">15 250 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card" data-discount="10">
+            <div class="product-card__img"><img src="images/category/002.jpg" alt="Дрель ударная профессиональная" loading="lazy"></div>
+            <div class="product-card__model">FID 1100 P</div>
+            <div class="product-card__title"><a href="product.html">Дрель ударная профессиональная</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">6 750 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+                   <div class="product-card">
+            <div class="product-card__img"><img src="images/category/001.jpg" alt="Дрель-шуруповёрт с патроном 13 мм" loading="lazy"></div>
+            <div class="product-card__model">FDD 21 Max</div>
+            <div class="product-card__title"><a href="product.html">Дрель-шуруповёрт с патроном 13 мм</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">10 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/005.jpg" alt="Миксер строительный компактный" loading="lazy"></div>
+            <div class="product-card__model">FMX 1200</div>
+            <div class="product-card__title"><a href="product.html">Миксер строительный компактный</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">5 490 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/003.jpg" alt="Перфоратор бочковой" loading="lazy"></div>
+            <div class="product-card__model">FRH 32 DV</div>
+            <div class="product-card__title"><a href="product.html">Перфоратор бочковой</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">14 750 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/006.jpg" alt="Мотобур с редуктором" loading="lazy"></div>
+            <div class="product-card__model">FMB 63 R</div>
+            <div class="product-card__title"><a href="product.html">Мотобур с редуктором</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">16 900 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/002.jpg" alt="Дрель угловая" loading="lazy"></div>
+            <div class="product-card__model">FAD 500</div>
+            <div class="product-card__title"><a href="product.html">Дрель угловая</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">5 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card" data-discount="25">
+            <div class="product-card__img"><img src="images/category/004.jpg" alt="Дрель-шуруповёрт OBS" loading="lazy"></div>
+            <div class="product-card__model">OBS 18 DD</div>
+            <div class="product-card__title"><a href="product.html">Дрель-шуруповёрт OBS</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">9 990 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img"><img src="images/category/001.jpg" alt="Дрель-шуруповёрт компактная OBS" loading="lazy"></div>
+            <div class="product-card__model">OBS 12 DD</div>
+            <div class="product-card__title"><a href="product.html">Дрель-шуруповёрт компактная OBS</a></div>
+            <div class="product-card__price"><span class="product-card__price-current">6 490 ₽</span></div>
+            <div class="product-card__buttons">
+              <button class="product-card__btn--price" type="button">
+                <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+                <span class="btn-text--auth">В КОРЗИНУ</span>
+                <span class="btn-text--added">В КОРЗИНЕ</span>
+              </button>
+              <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ПАГИНАЦИЯ (демо) -->
+    <nav class="pagination" aria-label="Постраничная навигация">
+      <button class="pagination__btn pagination__btn--arrow pagination__btn--prev" type="button" aria-label="Предыдущая страница" disabled></button>
+      <button class="pagination__btn pagination__btn--current" type="button" aria-current="page">1</button>
+      <button class="pagination__btn pagination__btn--page" type="button">2</button>
+      <button class="pagination__btn pagination__btn--page" type="button">3</button>
+      <button class="pagination__btn pagination__btn--dots" type="button" aria-hidden="true">…</button>
+      <button class="pagination__btn pagination__btn--page" type="button">4</button>
+      <button class="pagination__btn pagination__btn--arrow pagination__btn--next" type="button" aria-label="Следующая страница"></button>
+    </nav>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<!-- SCRIPTS -->
+<script src="js/utils.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/sliders.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/discount.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

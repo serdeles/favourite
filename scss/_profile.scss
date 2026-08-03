@@ -1,0 +1,949 @@
+// scss/_profile.scss
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   СТРАНИЦА ЛИЧНОГО КАБИНЕТА (profile.html)
+============================================ */
+
+/* ============ БАЗА СТРАНИЦЫ ============ */
+.profile-page {
+  padding-top: 175px;
+  padding-bottom: 120px;
+}
+
+/* ---- Ссылка ---- */
+.profile-link {
+  color: var(--green);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+}
+
+/* ---- Универсальная чёрная кнопка ---- */
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-fast);
+
+  &:hover { background: var(--green); }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  &--right { align-self: flex-end; }
+  &--full  { width: 100%; }
+}
+
+/* ---- Заголовок секции ---- */
+.profile-section { margin-top: 100px; }
+.profile-section__title {
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+/* ---- Подзаголовок с линией ---- */
+.profile-subtitle {
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding-bottom: 15px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+/* ============================================
+   ЗАГОЛОВОК КОМПАНИИ + РЕЙТИНГ
+============================================ */
+.profile-head {
+  text-align: center;
+
+  &__stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  &__star {
+    font-size: 20px;
+    line-height: 1;
+    color: var(--gray-light);
+    &.is-on { color: var(--green); }
+  }
+  &__title {
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  &__line {
+    font-size: 14px;
+    color: var(--gray);
+    margin: 4px 0;
+  }
+  &__sep { color: var(--gray-light); margin: 0 6px; }
+}
+
+/* ============================================
+   2 КОЛОНКИ (Клиент / Поставщик)
+============================================ */
+.profile-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 50px;
+  align-items: stretch;
+}
+.profile-party {
+  display: flex;
+  flex-direction: column;
+}
+.profile-party > .profile-btn { margin-top: 20px; align-self: flex-start; }
+.profile-party > .profile-btn--right { align-self: flex-end; }
+
+/* ---- Мини-таблица сотрудников ---- */
+.party-table {
+  &__head {
+    display: grid;
+    grid-template-columns: 1fr 1fr 90px 70px;
+    gap: 15px;
+    font-size: 13px;
+    color: var(--gray);
+    padding-bottom: 12px;
+
+    &--supplier { grid-template-columns: 1fr 1fr; }
+  }
+  &__center { text-align: center; justify-self: center; }
+  &__right  { text-align: right; }
+}
+
+.party-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 90px 70px;
+  gap: 15px;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 0;
+  border-top: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-light);
+  font-size: 14px;
+
+  & + & { border-top: none; }
+
+  &--supplier { grid-template-columns: 1fr 1fr; }
+
+  &__name {
+    display: flex; flex-direction: column; gap: 3px;
+    b { font-weight: 600; }
+    span { color: var(--gray); font-size: 13px; }
+  }
+  &__contacts {
+    display: flex; flex-direction: column; gap: 3px;
+    &--right { text-align: right; }
+  }
+}
+
+/* ---- Один сотрудник: прячем колонку "Удалить" ---- */
+.party-table.is-single {
+  /* шапка: 3 колонки вместо 4, последний столбец ("Удалить") скрыт */
+  .party-table__head {
+    grid-template-columns: 1fr 1fr 90px;
+  }
+  .party-table__head > :last-child { display: none; }
+
+  /* строки: 3 колонки, ячейка с кнопкой удаления скрыта */
+  .party-row {
+    grid-template-columns: 1fr 1fr 90px;
+  }
+  .party-row > :last-child { display: none; }
+}
+
+/* ---- Кнопка удаления сотрудника ---- */
+.party-del {
+  width: 34px;
+  height: 34px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  &:hover { background: var(--green); }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+}
+
+/* ---- Кастомный чекбокс "Рассылка" ---- */
+.profile-check {
+  display: inline-flex;
+  cursor: pointer;
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  &__box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--gray-light);
+    background: var(--white);
+    position: relative;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  input:checked + .profile-check__box {
+    background: var(--green);
+    border-color: var(--green);
+    &::after {
+      content: '';
+      position: absolute;
+      left: 5px; top: 1px;
+      width: 5px; height: 10px;
+      border: solid var(--white);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+  input:focus-visible + .profile-check__box {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================
+   KV-СТРОКИ (Финансы / Реквизиты)
+============================================ */
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-top: 1px solid var(--gray-light);
+  font-size: 14px;
+  line-height: 1.4;
+  &:first-child { border-top: none; }
+  &:last-child  { border-bottom: 1px solid var(--gray-light); }
+
+  &__key { color: var(--black); flex-shrink: 0; }
+  &__val { text-align: right; color: var(--gray); }
+}
+
+/* ---- Акт сверки ---- */
+.reconcile {
+  display: flex;
+  flex-direction: column;
+
+  &__label { display: block; font-size: 14px; margin-bottom: 16px; }
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  &__prefix { font-size: 14px; color: var(--gray); }
+  .profile-btn { margin-left: auto; }
+
+  /* Нижняя линия — в уровень с нижней линией соседней колонки */
+  &__line {
+    height: 1px;
+    background: var(--gray-light);
+    margin-top: auto;
+  }
+}
+.profile-party > .reconcile { flex: 1; }
+
+.profile-select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--gray-light);
+  background: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--black);
+  cursor: pointer;
+  /* фирменный акцент вместо синего в выпадающем списке (где поддерживается) */
+  accent-color: var(--green);
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  &:focus { outline: none; border-color: var(--green); }
+}
+
+/* ============================================
+   ТАБЛИЦЫ (Заказы / Журнал)
+============================================ */
+.table-wrap { width: 100%; overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  thead th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 12px 14px 0;
+    border-bottom: 1px solid var(--black);
+    white-space: nowrap;
+    position: relative;
+  }
+  tbody td {
+    padding: 16px 12px 16px 0;
+    border-bottom: 1px solid var(--gray-light);
+    vertical-align: middle;
+  }
+
+  /* Сортируемые заголовки — стрелка сразу справа от текста */
+  th.is-sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      vertical-align: middle;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--black);
+    }
+    &:hover { color: var(--green); }
+    &:hover::after { border-top-color: var(--green); }
+    &.is-active { color: var(--green); }
+    &.is-active::after { border-top-color: var(--green); }
+  }
+}
+
+/* Пустой результат */
+.data-table__empty td {
+  text-align: center;
+  color: var(--gray);
+  padding: 30px 0;
+}
+
+/* Статусы оплаты */
+.pay--overdue { color: var(--red); }
+.pay--partial { color: var(--orange); }
+.pay--paid    { color: var(--green); }
+
+/* Плашки документов */
+.docs { display: flex; gap: 3px; flex-wrap: wrap; }
+.doc {
+  height: 26px;
+  padding: 0 10px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  &:hover { background: var(--green); }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+}
+
+/* Кнопка "Загрузить ещё" */
+.profile-more { text-align: center; margin-top: 30px; }
+
+/* ============================================
+   АКТИВНЫЕ ФИЛЬТРЫ (плашка над таблицей)
+============================================ */
+.active-filters {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 13px;
+
+  &__reset {
+    background: none;
+    border: none;
+    color: var(--green);
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+    padding: 0;
+    &:hover { color: var(--green-light); }
+  }
+}
+
+/* ============================================
+   ДРОПДАУН ФИЛЬТРА КОЛОНКИ
+============================================ */
+.col-filter {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: 240px;
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+  padding: 16px;
+  cursor: default;
+  font-weight: 400;
+  color: var(--black);
+
+  &__group { margin-bottom: 14px; }
+  &__title {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  &__opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 5px 0;
+    cursor: pointer;
+    input { accent-color: var(--green); }
+  }
+  &__range {
+    display: flex;
+    gap: 6px;
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 30px;
+      border: 1px solid var(--gray-light);
+      padding: 0 8px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      accent-color: var(--green);
+      &:focus { outline: none; border-color: var(--green); }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+
+    .profile-btn {
+      flex: 1;
+      height: 34px;
+      padding: 0;
+      font-size: 12px;
+    }
+    .col-filter__clear {
+      flex: 1;
+      height: 34px;
+      background: var(--white);
+      border: 1px solid var(--black);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      &:hover { background: var(--black); color: var(--white); }
+    }
+  }
+  &__hr { height: 1px; background: var(--gray-light); margin: 12px 0; }
+}
+
+/* Нативный date-инпут внутри фильтра — фирменный зелёный акцент */
+.col-filter input[type="date"] {
+  accent-color: var(--green);
+}
+
+/* Кастомные радио в дропдауне (Срок оплаты, Сортировка) */
+.col-filter__opt--radio {
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid var(--gray);
+    border-radius: 50%;
+    background: var(--white);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color .15s ease;
+
+    &:checked { border-color: var(--gray); }
+    &:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      transform: translate(-50%, -50%);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* ============================================
+   ДОСТУП И БЕЗОПАСНОСТЬ
+============================================ */
+.profile-lastlogin {
+  text-align: center;
+  color: var(--gray);
+  font-size: 13px;
+  margin: -15px 0 40px;
+}
+.profile-log-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+
+/* ============================================
+   МОДАЛКА "ДОБАВИТЬ СОТРУДНИКА"
+============================================ */
+.modal--employee {
+  width: 582px;
+  padding: 60px;
+
+  .modal__title {
+    font-size: 48px;
+    margin-top: 0;
+    margin-bottom: 30px;
+  }
+  .modal__fields--login { margin-bottom: 30px; }
+  .modal__submit { width: 100%; }
+}
+
+/* ============================================
+   МОДАЛКА ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
+============================================ */
+.modal--confirm {
+  width: 520px;
+  padding: 60px;
+  text-align: center;
+}
+.modal__confirm-text {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 20px 0 40px;
+}
+.modal__confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  .modal__submit { min-width: 160px; }
+}
+.modal__submit--outline {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--black);
+  &:hover { background: var(--black); color: var(--white); }
+}
+
+
+/* ============================================================
+   АДАПТИВ ПРОФИЛЯ — ШАГ 1: отступ сверху + заголовок компании
+============================================================ */
+
+/* 1024–1919 : шапка fluid 76→125, тянем padding-top следом */
+@include desktop-fluid {
+  .profile-page {
+    padding-top: fluid(126px, 175px);
+  }
+  .profile-head__title {
+    font-size: fluid(40px, 56px);
+  }
+  .profile-section__title {
+    font-size: fluid(36px, 48px);
+  }
+}
+
+/* 769–1023 (laptop) : шапка 90px */
+@include laptop {
+  .profile-page {
+    padding-top: 130px;
+    padding-bottom: 100px;
+  }
+  .profile-head__title  { font-size: 40px; }
+  .profile-section      { margin-top: 70px; }
+  .profile-section__title { font-size: 36px; }
+}
+
+/* 481–768 (tablet) : шапка 180px */
+@include tablet {
+  .profile-page .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .profile-page {
+    padding-top: 205px;
+    padding-bottom: 80px;
+  }
+  .profile-head__title  { font-size: 32px; }
+  .profile-head__line   { font-size: 13px; }
+  .profile-section      { margin-top: 60px; }
+  .profile-section__title { font-size: 30px; }
+}
+
+/* ≤480 (mobile) : шапка 160px */
+@include mobile {
+  .profile-page {
+    padding-top: 180px;
+    padding-bottom: 60px;
+  }
+  .profile-head__title    { font-size: 26px; }
+  .profile-head__stars    { margin-bottom: 12px; }
+  .profile-head__star     { font-size: 18px; }
+  .profile-head__line     { font-size: 12px; }
+  .profile-section        { margin-top: 50px; }
+  .profile-section__title { font-size: 24px; margin-bottom: 30px; }
+}
+
+/* ============================================================
+   АДАПТИВ ПРОФИЛЯ — ≤768: колонки, KV, модалки
+============================================================ */
+
+/* ---------- ОБЩЕЕ: две колонки → одна ---------- */
+@include upto(768px) {
+
+  .profile-parties {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 30px;
+  }
+
+  .reconcile .profile-btn { margin-left: 0; }
+  .reconcile__row { gap: 8px; }
+  .reconcile__line { display: none; }
+  .profile-party > .reconcile { flex: initial; }
+
+  .profile-party > .profile-btn--right { align-self: flex-start; }
+}
+
+/* ---------- ТАБЛИЦЫ СОТРУДНИКОВ → КАРТОЧКИ ---------- */
+@include upto(768px) {
+
+  .party-table__head { display: none; }
+
+  /* Строка → вертикальная карточка */
+  .party-row,
+  .party-row--supplier {
+    display: block;
+    grid-template-columns: none;
+    min-height: 0;
+    position: relative;
+  }
+
+  .party-row__contacts,
+  .party-row__contacts--right {
+    text-align: left;
+    margin-bottom: 12px;
+  }
+
+  /* Чекбокс "Рассылка" */
+  .party-row .profile-check.party-table__center {
+    justify-self: start;
+    margin-right: 20px;
+    align-items: center;
+  }
+  .party-row > .party-table__center { text-align: left; }
+
+  /* Подпись "Рассылка" рядом с чекбоксом */
+  .party-row .profile-check.party-table__center::after {
+    content: 'Рассылка';
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--gray);
+    align-self: center;
+  }
+}
+
+/* ---------- KV-СТРОКИ → КОЛОНКА (≤480) ---------- */
+@include mobile {
+  .kv-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 0;
+    padding: 14px 0;
+  }
+  .kv-row__val { text-align: left; }
+  .kv-row__key { font-weight: 600; }
+}
+
+/* ---------- БОЛЬШИЕ ТАБЛИЦЫ → КАРТОЧКИ ---------- */
+@include upto(768px) {
+
+  .table-wrap { overflow-x: visible; }
+
+  .data-table,
+  .data-table thead,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table thead { display: none; }
+
+  .data-table tbody tr {
+    border: 1px solid var(--gray-light);
+    padding: 12px 15px;
+    margin-bottom: 12px;
+  }
+  .data-table tbody tr:last-child { margin-bottom: 0; }
+
+  .data-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid var(--gray-light);
+    text-align: right;
+  }
+  .data-table tbody td:last-child { border-bottom: none; }
+
+  .data-table tbody td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--gray);
+    letter-spacing: .02em;
+  }
+
+  .data-table tbody td .docs {
+    justify-content: flex-end;
+  }
+
+  .data-table__empty td {
+    display: block;
+    text-align: center;
+    padding: 20px 0;
+  }
+  .data-table__empty td::before { content: none; }
+}
+
+/* ---------- МОДАЛКИ Сотрудник/Подтверждение (≤480) ---------- */
+@include mobile {
+  .modal--employee {
+    width: 290px;
+    max-width: calc(100% - 30px);
+    padding: 20px;
+  }
+  .modal--employee .modal__title {
+    font-size: 32px;
+    padding-right: 60px;
+    margin-bottom: 20px;
+  }
+
+  .modal--confirm {
+    width: 290px;
+    max-width: calc(100% - 30px);
+    padding: 30px 20px;
+  }
+  .modal__confirm-text {
+    font-size: 20px;
+    margin: 10px 0 25px;
+  }
+  .modal__confirm-actions {
+    flex-direction: column;
+  }
+  .modal__confirm-actions .modal__submit {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Планшет 481–768: модалка сотрудника чуть шире */
+@include tablet {
+  .modal--employee {
+    width: 440px;
+    padding: 30px;
+  }
+  .modal--employee .modal__title {
+    font-size: 36px;
+    padding-right: 60px;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ ПРОФИЛЯ — ПРАВКИ (≤768):
+   сотрудники, заказы (фильтры-карточки), журнал
+============================================================ */
+@include upto(768px) {
+
+  /* --- (1) Одна линия под "Клиент"/"Поставщик" ---
+     Карточка сотрудника получала border сверху и снизу, что вместе
+     с линией подзаголовка давало «двойную» черту. Убираем верхнюю. */
+  .party-row,
+  .party-row--supplier {
+    border-top: none;
+    border-bottom: 1px solid var(--gray-light);
+    padding: 16px 0;
+  }
+
+  /* --- (2) Карточка сотрудника: имя слева, "Удалить" справа-сверху --- */
+  .party-row {
+    position: relative;
+  }
+  .party-row__name {
+    margin-bottom: 10px;
+    padding-right: 90px;   /* место под кнопку "Удалить" */
+  }
+
+  /* Ячейка с кнопкой удаления → в правый верхний угол карточки */
+  .party-row .party-table__center:last-child {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    text-align: right;
+  }
+
+  /* Кнопка "−" → текстовая "Удалить" */
+  .party-del {
+    width: auto;
+    height: 28px;
+    padding: 0 12px;
+    line-height: 28px;
+    font-size: 0;          /* прячем исходный символ "−" */
+    letter-spacing: .02em;
+    &::after {
+      content: 'Удалить';
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+  }
+
+  /* --- (3) Поставщик: "Ваш персональный менеджер" над именем --- */
+  .party-row--supplier .party-row__name::before {
+    content: 'Ваш персональный менеджер';
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  /* у поставщика кнопки удаления нет — правый отступ имени не нужен */
+  .party-row--supplier .party-row__name { padding-right: 0; }
+
+    /* ============================================================
+     (4) ЗАКАЗЫ — карточки без окантовки, серый разделитель,
+         поля обычным текстом, треугольнички-фильтры
+  ============================================================ */
+
+  /* Убираем рамку, разделяем заказы серой линией снизу */
+  .data-table--orders tbody tr {
+    border: none;
+    border-bottom: 2px solid var(--gray-light);
+    padding: 50px 0;
+    margin-bottom: 0;
+  }
+  .data-table--orders tbody tr:first-child { padding-top: 0; }
+  .data-table--orders tbody tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* № заказа — чуть крупнее */
+  .data-table--orders tbody td[data-label="№ заказа"] {
+    font-size: 15px;
+  }
+  .data-table--orders tbody td[data-label="№ заказа"]::before {
+    font-size: 15px;
+    color: var(--black);
+  }
+
+  /* Фильтруемые ячейки (помечаются JS-ом): якорь + треугольник + клик */
+  .data-table--orders tbody td.is-filter-cell {
+    position: relative;
+  }
+  .data-table--orders tbody td.is-filter-cell::before {
+    content: attr(data-label) ' ▾';
+    color: var(--black);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* Подписи полей в карточках заказов — обычный текст (не капс, не жирный) */
+  .data-table--orders tbody td::before,
+  .data-table--orders tbody td.is-filter-cell::before {
+    font-weight: bold;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* активный фильтр на колонке — подпись зелёная */
+  .data-table--orders tbody td.is-filter-cell.is-col-active::before {
+    color: var(--green);
+  }
+
+  /* Дропдаун фильтра в карточке: показываем, прижимаем к левому краю */
+  .data-table--orders .col-filter {
+    display: block;
+    left: 0;
+    right: auto;
+    width: min(240px, calc(100vw - 60px));
+  }
+
+  /* ============================================================
+     (5) ЖУРНАЛ ДЕЙСТВИЙ — серый разделитель между записями
+  ============================================================ */
+  .data-table--log tbody tr {
+    border: none;
+    border-bottom: 2px solid var(--gray-light);
+    padding: 50px 0;
+    margin-bottom: 0;
+  }
+  .data-table--log tbody tr:first-child { padding-top: 0; }
+  .data-table--log tbody tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Подписи полей в журнале — жирным, но без капса */
+  .data-table--log tbody td::before {
+    font-weight: bold;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}

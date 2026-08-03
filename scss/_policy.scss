@@ -1,0 +1,182 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   СТРАНИЦА "ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ" (policy.html)
+============================================ */
+
+.policy-page {
+    padding-top: 175px;                  /* шапка 125 + 50 */
+    padding-bottom: 150px;
+}
+
+/* ---- ЗАГОЛОВОК (как на shops/category) ---- */
+.policy__title {
+    font-size: 72px;
+    font-weight: 500;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 60px;
+    text-align: center;
+    color: var(--black);
+}
+
+/* ---- КОНТЕНТ: ограничиваем читаемую ширину, по центру ---- */
+.policy__body {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--black);
+}
+
+/* ---- РАЗДЕЛ ---- */
+.policy-section { margin-bottom: 60px; }
+.policy-section:last-child { margin-bottom: 0; }
+
+.policy-section__title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    padding-bottom: 18px;
+    margin: 0 0 24px;
+    border-bottom: 1px solid var(--black);
+}
+
+/* ---- ПУНКТ (номер + текст в одну колонку) ---- */
+.policy__item {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--black);
+    margin: 0 0 16px;
+}
+.policy__item:last-child { margin-bottom: 0; }
+
+/* Номер пункта — выделяем полужирным, не отрываем от текста */
+.policy__num {
+    font-weight: 600;
+    margin-right: 6px;
+    white-space: nowrap;
+}
+
+/* Подпункты (x.x.x) — небольшой отступ слева */
+.policy__item--sub {
+    padding-left: 28px;
+}
+
+/* ---- СПИСОК (тире-маркеры) ---- */
+.policy-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding-left: 28px;
+}
+.policy-list li {
+    position: relative;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--black);
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+.policy-list li:last-child { margin-bottom: 0; }
+.policy-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--green);
+}
+
+/* ---- СЛОВАРЬ ТЕРМИНОВ (п. 1.2) ---- */
+.policy-terms {
+    margin: 0 0 24px;
+    padding-left: 28px;
+}
+.policy-terms__term {
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--black);
+    margin-top: 20px;
+}
+.policy-terms__term:first-child { margin-top: 0; }
+.policy-terms__def {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--black);
+    margin: 6px 0 0;
+}
+
+/* ---- ССЫЛКИ ---- */
+.policy__link {
+    color: var(--green);
+    text-decoration: none;
+    word-break: break-word;
+    transition: var(--transition-fast);
+}
+.policy__link:hover { color: var(--green-light); }
+.policy__link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   АДАПТИВ POLICY
+============================================================ */
+
+/* 1024–1919 : шапка fluid 76→125 */
+@include desktop-fluid {
+    .policy-page { padding-top: fluid(126px, 175px); }
+    .policy__title { font-size: fluid(40px, 72px); }
+}
+
+/* 769–1023 (laptop) : шапка 90px */
+@include laptop {
+    .policy-page {
+        padding-top: 130px;
+        padding-bottom: 100px;
+    }
+    .policy__title { font-size: 40px; margin-bottom: 40px; }
+    .policy-section { margin-bottom: 50px; }
+}
+
+/* 481–768 (tablet) : шапка 180px */
+@include tablet {
+    .policy-page .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .policy-page {
+        padding-top: 205px;
+        padding-bottom: 80px;
+    }
+    .policy__title { font-size: 32px; margin-bottom: 30px; }
+    .policy-section__title { font-size: 20px; }
+    .policy-section { margin-bottom: 40px; }
+}
+
+/* ≤480 (mobile) : шапка 160px */
+@include mobile {
+    .policy-page {
+        padding-top: 180px;
+        padding-bottom: 60px;
+    }
+    .policy__title { font-size: 26px; margin-bottom: 25px; }
+    .policy-section__title { font-size: 18px; padding-bottom: 14px; margin-bottom: 18px; }
+    .policy-section { margin-bottom: 35px; }
+
+    .policy__item,
+    .policy-list li,
+    .policy-terms__def { font-size: 15px; }
+
+    /* на мобиле убираем большие отступы слева, чтобы текст не жался */
+    .policy__item--sub { padding-left: 16px; }
+    .policy-list,
+    .policy-terms { padding-left: 16px; }
+    .policy-terms__term { font-size: 15px; }
+}

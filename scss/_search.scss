@@ -1,0 +1,173 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================================
+   ПОИСК: автодополнение (дропдаун) + страница результатов
+============================================================ */
+
+/* ---- (1) Убираем нативный крестик у input[type=search] ---- */
+.header__search input[type="search"]::-webkit-search-decoration,
+.header__search input[type="search"]::-webkit-search-cancel-button,
+.header__search input[type="search"]::-webkit-search-results-button,
+.header__search input[type="search"]::-webkit-search-results-decoration,
+.overlay-menu__search input[type="search"]::-webkit-search-decoration,
+.overlay-menu__search input[type="search"]::-webkit-search-cancel-button,
+.overlay-menu__search input[type="search"]::-webkit-search-results-button,
+.overlay-menu__search input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+/* Edge / IE */
+.header__search input[type="search"]::-ms-clear,
+.header__search input[type="search"]::-ms-reveal,
+.overlay-menu__search input[type="search"]::-ms-clear,
+.overlay-menu__search input[type="search"]::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ---- (2) Дропдаун подсказок ---- */
+.header__search { position: relative; }   /* якорь для абсолютного списка */
+
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  max-height: 340px;
+  overflow-y: auto;
+  display: none;
+}
+.search-suggest.is-open { display: block; }
+
+.search-suggest__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--white);
+  border: none;
+  border-bottom: 1px solid var(--gray-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--black);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.search-suggest__item:last-child { border-bottom: none; }
+.search-suggest__item:hover,
+.search-suggest__item.is-active { background: var(--card-bg); }
+.search-suggest__item b {
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ---- (3) Страница результатов поиска (search.html) ---- */
+.search-page {
+  padding-top: 175px;              /* шапка 125 + 50 */
+  padding-bottom: 150px;
+}
+
+.search-head {
+  margin-bottom: 50px;
+}
+.search-head__title {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  color: var(--black);
+}
+.search-head__title b { color: var(--green); font-weight: 600; }
+.search-head__count {
+  font-size: 16px;
+  color: var(--gray);
+}
+
+/* Список результатов: разделяем серой линией */
+.search-results {
+  border-top: 1px solid var(--gray-light);
+}
+.search-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--gray-light);   /* серая линия-разделитель */
+  text-decoration: none;
+  color: var(--black);
+  transition: var(--transition-fast);
+}
+.search-result:hover { color: var(--green); }
+.search-result:hover .search-result__cat { color: var(--green); }
+.search-result:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.search-result__title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.search-result__title b {
+  color: var(--green);
+}
+.search-result__cat {
+  font-size: 14px;
+  color: var(--gray);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+.search-empty {
+  font-size: 18px;
+  color: var(--gray);
+  padding: 40px 0;
+}
+
+/* ============================================================
+   АДАПТИВ
+============================================================ */
+
+/* 1024–1919 : шапка fluid */
+@include desktop-fluid {
+  .search-page { padding-top: fluid(126px, 175px); }
+  .search-head__title { font-size: fluid(32px, 48px); }
+}
+
+/* 769–1023 */
+@include laptop {
+  .search-page { padding-top: 130px; padding-bottom: 100px; }
+  .search-head__title { font-size: 36px; }
+}
+
+/* 481–768 */
+@include tablet {
+  .search-page .container { padding-left: 15px; padding-right: 15px; }
+  .search-page { padding-top: 205px; padding-bottom: 80px; }
+  .search-head { margin-bottom: 30px; }
+  .search-head__title { font-size: 30px; }
+
+  .search-result { flex-direction: column; gap: 6px; }
+  .search-result__title { font-size: 16px; }
+}
+
+/* ≤480 : на мобильных поле поиска в шапке скрыто (.header__search: display none),
+   поэтому дропдаун не показываем — но страница результатов работает. */
+@include mobile {
+  .search-page { padding-top: 180px; padding-bottom: 60px; }
+  .search-head { margin-bottom: 25px; }
+  .search-head__title { font-size: 24px; }
+  .search-result { flex-direction: column; gap: 6px; padding: 18px 0; }
+  .search-result__title { font-size: 15px; }
+  .search-result__cat { font-size: 13px; }
+}

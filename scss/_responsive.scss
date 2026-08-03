@@ -1,0 +1,135 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   АДАПТИВ ДЛЯ БЛОКА "СТАТЬ ПАРТНЕРОМ"
+   1024-1280px — сетка 3 колонки
+============================================ */
+@include between(769px, 1280px) {
+    .partners-cards__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(15px, calc(15px + 5 * (100vw - 1024px) / 256), 20px);
+    }
+
+    .partner-card:nth-child(1) { grid-column: 1 / 2; grid-row: 1; }
+    .partner-card:nth-child(2) { grid-column: 3 / 4; grid-row: 1; }
+    .partner-card:nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+    .partner-card:nth-child(4) { grid-column: 1 / 2; grid-row: 3; }
+    .partner-card:nth-child(5) { grid-column: 3 / 4; grid-row: 3; }
+    .partner-card:nth-child(6) { grid-column: 2 / 3; grid-row: 4; }
+}
+
+/* ============================================
+   МОБИЛЬНАЯ ВЕРСИЯ 320–480
+============================================ */
+@include mobile {
+
+    html,
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .footer {
+        display: block;
+    }
+
+    /* ===== ПОКАЗЫВАЕМ MAIN ===== */
+    main:not(.catalog-page) {
+        display: block;
+        padding-top: 160px;
+    }
+
+    main:not(.catalog-page) > section.products,
+    main:not(.catalog-page) > section.about,
+    main:not(.catalog-page) > section.partners-cards,
+    main:not(.catalog-page) > section.partners {
+        display: block;
+    }
+
+    .products .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* ============================================================
+   ПЛАНШЕТНАЯ ВЕРСИЯ 481–768
+============================================================ */
+@include tablet {
+
+    .overlay-menu,
+    .overlay-catalog {
+        display: none;
+    }
+
+    main:not(.catalog-page) {
+        display: block;
+        padding-top: 180px;
+    }
+
+    main:not(.catalog-page) > section.products,
+    main:not(.catalog-page) > section.about,
+    main:not(.catalog-page) > section.partners-cards,
+    main:not(.catalog-page) > section.partners {
+        display: block;
+    }
+
+    /* PRODUCTS — общие отступы секции (карточки в _products.scss) */
+    .products .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .obs .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* OBS / Недавно смотрели — отступы на планшете */
+    .obs {
+        margin-top: 50px;
+        padding-top: 40px;
+    }
+    .obs__title {
+        margin-bottom: 20px;
+    }
+    .products__row--recent {
+        margin-top: 50px;
+    }
+}
+
+/* ============================================================
+   ДИАПАЗОН 769–1023 — показ блоков + отступы секций
+   (вся раскладка — в _sections.scss и _products.scss)
+============================================================ */
+@include laptop {
+
+    .overlay-menu,
+    .overlay-catalog {
+        display: none;
+    }
+
+    main:not(.catalog-page) {
+        display: block;
+        padding-top: 90px;
+    }
+
+    .footer {
+        display: block;
+    }
+
+    main:not(.catalog-page) > section.products,
+    main:not(.catalog-page) > section.about,
+    main:not(.catalog-page) > section.partners-cards,
+    main:not(.catalog-page) > section.partners {
+        display: block;
+    }
+
+    /* PRODUCTS — только отступы контейнеров (раскладка в _products.scss) */
+    .products .container,
+    .obs .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}

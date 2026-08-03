@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAVOURITE | Товары с тэгом «OBS»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ОБЩИЕ БЛОКИ (вставляются из partials.js) -->
+<div data-include="header"></div>
+<div data-include="overlayMenu"></div>
+<div data-include="overlayCatalog"></div>
+<div data-include="modalPartner"></div>
+<div data-include="modalLogin"></div>
+<div data-include="modalCartEmpty"></div>
+
+<main class="catalog-page tagged-page">
+  <div class="container">
+
+    <!-- ЗАГОЛОВОК -->
+    <div class="catalog-head">
+      <a href="categories.html" class="catalog-head__all">ВСЕ КАТЕГОРИИ</a>
+      <h1 class="catalog-head__title">Товары с&nbsp;тэгом &laquo;OBS&raquo;</h1>
+    </div>
+
+    <!-- КАРТОЧКИ (на всю ширину) + ПАГИНАЦИЯ -->
+    <div class="tagged-products">
+      <div class="products__cards products__cards--catalog" data-section="tagged">
+
+        <!-- ======== ПОВТОР 1 (карточки 1–8) ======== -->
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs1.jpg" alt="Аккумуляторная батарея" loading="lazy"></div>
+          <div class="product-card__model">OBS 21/6</div>
+          <div class="product-card__title"><a href="product.html">Аккумуляторная батарея</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">6 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs2.jpg" alt="Зарядное устройство" loading="lazy"></div>
+          <div class="product-card__model">OBS 1.1</div>
+          <div class="product-card__title"><a href="product.html">Зарядное устройство</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">3 250 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="10">
+          <div class="product-card__img"><img src="images/obs3.jpg" alt="Воздуходувка аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 AB1</div>
+          <div class="product-card__title"><a href="product.html">Воздуходувка аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">9 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs4.jpg" alt="Дрель-шуруповерт аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 DCNB</div>
+          <div class="product-card__title"><a href="product.html">Дрель-шуруповерт аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">12 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs5.jpg" alt="Пила циркулярная аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FCS</div>
+          <div class="product-card__title"><a href="product.html">Пила циркулярная аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">14 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="25">
+          <div class="product-card__img"><img src="images/obs6.jpg" alt="Ножницы по металлу аккумуляторные" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 IC</div>
+          <div class="product-card__title"><a href="product.html">Ножницы по металлу аккумуляторные</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">8 750 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs7.jpg" alt="Фрезер аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FER</div>
+          <div class="product-card__title"><a href="product.html">Фрезер аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">11 200 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs8.jpg" alt="Лобзик аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 JS</div>
+          <div class="product-card__title"><a href="product.html">Лобзик аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">7 890 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <!-- ======== ПОВТОР 2 (карточки 9–16) ======== -->
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs1.jpg" alt="Аккумуляторная батарея" loading="lazy"></div>
+          <div class="product-card__model">OBS 21/6</div>
+          <div class="product-card__title"><a href="product.html">Аккумуляторная батарея</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">6 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs2.jpg" alt="Зарядное устройство" loading="lazy"></div>
+          <div class="product-card__model">OBS 1.1</div>
+          <div class="product-card__title"><a href="product.html">Зарядное устройство</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">3 250 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="10">
+          <div class="product-card__img"><img src="images/obs3.jpg" alt="Воздуходувка аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 AB1</div>
+          <div class="product-card__title"><a href="product.html">Воздуходувка аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">9 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs4.jpg" alt="Дрель-шуруповерт аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 DCNB</div>
+          <div class="product-card__title"><a href="product.html">Дрель-шуруповерт аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">12 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs5.jpg" alt="Пила циркулярная аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FCS</div>
+          <div class="product-card__title"><a href="product.html">Пила циркулярная аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">14 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="25">
+          <div class="product-card__img"><img src="images/obs6.jpg" alt="Ножницы по металлу аккумуляторные" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 IC</div>
+          <div class="product-card__title"><a href="product.html">Ножницы по металлу аккумуляторные</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">8 750 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs7.jpg" alt="Фрезер аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FER</div>
+          <div class="product-card__title"><a href="product.html">Фрезер аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">11 200 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs8.jpg" alt="Лобзик аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 JS</div>
+          <div class="product-card__title"><a href="product.html">Лобзик аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">7 890 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <!-- ======== ПОВТОР 3 (карточки 17–24) ======== -->
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs1.jpg" alt="Аккумуляторная батарея" loading="lazy"></div>
+          <div class="product-card__model">OBS 21/6</div>
+          <div class="product-card__title"><a href="product.html">Аккумуляторная батарея</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">6 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs2.jpg" alt="Зарядное устройство" loading="lazy"></div>
+          <div class="product-card__model">OBS 1.1</div>
+          <div class="product-card__title"><a href="product.html">Зарядное устройство</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">3 250 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="10">
+          <div class="product-card__img"><img src="images/obs3.jpg" alt="Воздуходувка аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 AB1</div>
+          <div class="product-card__title"><a href="product.html">Воздуходувка аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">9 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs4.jpg" alt="Дрель-шуруповерт аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 DCNB</div>
+          <div class="product-card__title"><a href="product.html">Дрель-шуруповерт аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">12 490 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+                <div class="product-card">
+          <div class="product-card__img"><img src="images/obs5.jpg" alt="Пила циркулярная аккумуляторная" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FCS</div>
+          <div class="product-card__title"><a href="product.html">Пила циркулярная аккумуляторная</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">14 990 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card" data-discount="25">
+          <div class="product-card__img"><img src="images/obs6.jpg" alt="Ножницы по металлу аккумуляторные" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 IC</div>
+          <div class="product-card__title"><a href="product.html">Ножницы по металлу аккумуляторные</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">8 750 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs7.jpg" alt="Фрезер аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 FER</div>
+          <div class="product-card__title"><a href="product.html">Фрезер аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">11 200 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card__img"><img src="images/obs8.jpg" alt="Лобзик аккумуляторный" loading="lazy"></div>
+          <div class="product-card__model">OBS 21 JS</div>
+          <div class="product-card__title"><a href="product.html">Лобзик аккумуляторный</a></div>
+          <div class="product-card__price"><span class="product-card__price-current">7 890 ₽</span></div>
+          <div class="product-card__buttons">
+            <button class="product-card__btn--price" type="button">
+              <span class="btn-text--guest">УЗНАТЬ ЦЕНУ</span>
+              <span class="btn-text--auth">В КОРЗИНУ</span>
+              <span class="btn-text--added">В КОРЗИНЕ</span>
+            </button>
+            <button class="product-card__btn--like" aria-label="В избранное"><img src="images/heart-white.svg" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ПАГИНАЦИЯ (демо, статичная разметка) -->
+    <nav class="pagination" aria-label="Постраничная навигация">
+      <button class="pagination__btn pagination__btn--arrow pagination__btn--prev" type="button" aria-label="Предыдущая страница" disabled></button>
+      <button class="pagination__btn pagination__btn--current" type="button" aria-current="page">1</button>
+      <button class="pagination__btn pagination__btn--page" type="button">2</button>
+      <button class="pagination__btn pagination__btn--page" type="button">3</button>
+      <button class="pagination__btn pagination__btn--dots" type="button" aria-hidden="true">…</button>
+      <button class="pagination__btn pagination__btn--page" type="button">4</button>
+      <button class="pagination__btn pagination__btn--arrow pagination__btn--next" type="button" aria-label="Следующая страница"></button>
+    </nav>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<!-- SCRIPTS -->
+<script src="js/utils.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/sliders.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/discount.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

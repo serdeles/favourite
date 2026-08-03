@@ -1,0 +1,781 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   OVERLAY MENU
+============================================ */
+.overlay-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--black);
+    z-index: 2000;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+
+.overlay-menu.active {
+    transform: translateY(0);
+}
+
+.overlay-menu__close {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: var(--black);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 2001;
+}
+
+.overlay-menu__close:hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.overlay-menu__close:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 2px;
+}
+
+.overlay-menu__close img {
+    width: 14px;
+    height: 14px;
+}
+
+.overlay-menu__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 350px;
+    padding-bottom: 80px;
+}
+
+.overlay-menu__nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.2;
+    display: inline-block;
+    transition: var(--transition-fast);
+}
+
+.overlay-menu__nav a:hover {
+    color: var(--green-light);
+}
+
+.overlay-menu__nav a:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 4px;
+}
+
+/* Новые элементы меню — видны только на мобильной (480-) */
+.overlay-menu__icons,
+.overlay-menu__partner {
+    display: none;
+}
+
+/* Форма поиска внутри оверлей-меню — только для мобильной/планшетной версий */
+.overlay-menu__search {
+    display: none;
+}
+
+/* ============================================
+   OVERLAY CATALOG
+============================================ */
+.overlay-catalog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--black);
+    z-index: 2000;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+
+.overlay-catalog.active {
+    transform: translateY(0);
+}
+
+.overlay-catalog__close {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: var(--black);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 2001;
+}
+
+.overlay-catalog__close:hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.overlay-catalog__close:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 2px;
+}
+
+.overlay-catalog__close img {
+    width: 14px;
+    height: 14px;
+}
+
+.overlay-catalog__content {
+    display: flex;
+    gap: 60px;
+    padding-top: 200px;
+    padding-bottom: 80px;
+}
+
+.overlay-catalog__col {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    flex: 1;
+}
+
+.catalog-section__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    line-height: 1.2;
+}
+
+.catalog-section__list {
+    list-style: none;
+}
+
+.catalog-section__list li {
+    line-height: 30px;
+}
+
+.catalog-section__list a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    display: inline-block;
+    transition: var(--transition-fast);
+}
+
+.catalog-section__list a:hover {
+    color: var(--green-light);
+}
+
+.catalog-section__list a:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 4px;
+}
+
+.catalog-section__title a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: inherit;
+    font-weight: inherit;
+    text-transform: inherit;
+    line-height: inherit;
+    display: inline;
+    transition: var(--transition-fast);
+}
+
+.catalog-section__title a:hover {
+    color: var(--green-light);
+}
+
+.catalog-section__title a:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 4px;
+}
+
+// ============================================================
+//   OVERLAY — АДАПТИВ
+// ============================================================
+
+// ---------- ≤480 : МЕНЮ ----------
+@include mobile {
+    .overlay-menu {
+        display: block;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        height: calc(100% - 100px);
+        background: var(--black);
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 15px 15px 0;
+        overflow-y: auto;
+    }
+
+    .overlay-menu.active {
+        transform: translateX(0);
+    }
+
+    .overlay-menu__icons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .overlay-menu__icon-btn {
+        width: 40px;
+        height: 40px;
+        background: var(--gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: var(--transition-fast);
+    }
+
+    .overlay-menu__icon-btn:hover {
+        background: var(--green);
+    }
+
+    .overlay-menu__icon-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .overlay-menu__close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        left: auto;
+        width: 40px;
+        height: 40px;
+        background: var(--black);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .overlay-menu__close:hover {
+        background: var(--green);
+    }
+
+    .overlay-menu__close img {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* Поле поиска в оверлей-меню (≤480).
+       Позиционируем абсолютно — nav НЕ сдвигается, расстояние иконки→меню
+       остаётся прежним. Форма «висит» на 50px выше начала меню.
+       Верх меню = 15 (padding) + 180 (margin-top nav) = 195px.
+       На 50px выше и с учётом высоты формы 44px: 195 - 50 - 44 = 101px. */
+    .overlay-menu__search {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        left: 15px;
+        right: 15px;
+        top: 101px;
+        height: 44px;
+        background: var(--white);
+        border: 1px solid var(--gray-light);
+        z-index: 2;
+    }
+
+    .overlay-menu__search input {
+        width: 100%;
+        height: 100%;
+        padding: 0 46px 0 14px;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--black);
+    }
+
+    .overlay-menu__search input::placeholder {
+        color: var(--gray);
+    }
+
+    .overlay-menu__search input:focus {
+        outline: none;
+    }
+
+    .overlay-menu__search-icon {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 44px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        padding: 0;
+    }
+
+    .overlay-menu__search-icon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .overlay-menu__search-icon:focus-visible {
+        outline: 2px solid var(--green-light);
+        outline-offset: -2px;
+    }
+
+    .overlay-menu__nav {
+        display: block;
+        margin-top: 180px;
+        padding: 0;
+    }
+
+    .overlay-menu__nav a {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: uppercase;
+        line-height: 1.2;
+        color: var(--white);
+        text-decoration: none;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--gray);
+        transition: var(--transition-fast);
+    }
+
+    .overlay-menu__nav a:hover {
+        color: var(--green-light);
+    }
+
+    .overlay-menu__partner {
+        display: block;
+        width: 100%;
+        height: 50px;
+        margin-top: 50px;
+        margin-bottom: 30px;
+        background: var(--green);
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition-fast);
+    }
+
+    .overlay-menu__partner:hover {
+        background: var(--green-light);
+    }
+}
+
+// ---------- ≤480 : КАТАЛОГ ----------
+@include mobile {
+    .overlay-catalog {
+        display: block;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--black);
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 0 15px;
+        overflow-y: auto;
+    }
+
+    .overlay-catalog.active {
+        transform: translateX(0);
+    }
+
+    .overlay-catalog__close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        left: auto;
+        width: 40px;
+        height: 40px;
+        background: var(--black);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .overlay-catalog__close:hover {
+        background: var(--green);
+    }
+
+    .overlay-catalog__close img {
+        width: 14px;
+        height: 14px;
+    }
+
+    .overlay-catalog__content {
+        display: block;
+        padding: 0;
+        margin-top: 85px;
+    }
+
+    .overlay-catalog__col {
+        display: block;
+        gap: 0;
+    }
+
+    .catalog-section {
+        position: relative;
+    }
+
+    .catalog-section__title {
+        font-size: 21px;
+        font-weight: 500;
+        text-transform: uppercase;
+        line-height: 1.2;
+        color: var(--white);
+        margin-bottom: 30px;
+    }
+
+    .catalog-section__title a {
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .catalog-section__title a:hover {
+        color: var(--green-light);
+    }
+
+    .catalog-section__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .catalog-section__list li {
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .catalog-section__list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .catalog-section__list a {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .catalog-section__list a:hover {
+        color: var(--green-light);
+    }
+
+    .overlay-catalog__col .catalog-section + .catalog-section,
+    .overlay-catalog__col + .overlay-catalog__col .catalog-section:first-child {
+        position: relative;
+        padding-top: 50px;
+        margin-top: 50px;
+    }
+
+    .overlay-catalog__col .catalog-section + .catalog-section::before,
+    .overlay-catalog__col + .overlay-catalog__col .catalog-section:first-child::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--gray);
+    }
+}
+
+// ---------- 481–1023 : МЕНЮ + КАТАЛОГ ----------
+@include between(481px, 1023px) {
+    .overlay-menu {
+        display: block;
+        top: 120px;
+        left: auto;
+        right: 0;
+        width: 420px;
+        max-width: 85%;
+        height: calc(100% - 120px);
+        background: var(--black);
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 20px 30px 0;
+        overflow-y: auto;
+        z-index: 2000;
+    }
+
+    .overlay-menu.active {
+        transform: translateX(0);
+    }
+
+    .overlay-menu__icons {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .overlay-menu__icon-btn {
+        width: 44px;
+        height: 44px;
+        background: var(--gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: var(--transition-fast);
+    }
+
+    .overlay-menu__icon-btn:hover {
+        background: var(--green);
+    }
+
+    .overlay-menu__icon-btn img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .overlay-menu__close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        left: auto;
+        width: 44px;
+        height: 44px;
+        background: var(--black);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .overlay-menu__close:hover {
+        background: var(--green);
+    }
+
+    .overlay-menu__close img {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Поле поиска в оверлей-меню (481–1023).
+       Абсолютное позиционирование — nav не сдвигается.
+       Верх меню = 20 (padding) + 120 (margin-top nav) = 140px.
+       На 50px выше и с учётом высоты формы 44px: 140 - 50 - 44 = 46px. */
+    .overlay-menu__search {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        top: 96px;
+        height: 44px;
+        background: var(--white);
+        border: 1px solid var(--gray-light);
+        z-index: 2;
+    }
+
+    .overlay-menu__search input {
+        width: 100%;
+        height: 100%;
+        padding: 0 46px 0 14px;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--black);
+    }
+
+    .overlay-menu__search input::placeholder {
+        color: var(--gray);
+    }
+
+    .overlay-menu__search input:focus {
+        outline: none;
+    }
+
+    .overlay-menu__search-icon {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 44px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        padding: 0;
+    }
+
+    .overlay-menu__search-icon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .overlay-menu__search-icon:focus-visible {
+        outline: 2px solid var(--green-light);
+        outline-offset: -2px;
+    }
+
+    .overlay-menu__nav {
+        display: block;
+        margin-top: 170px;
+        padding: 0;
+    }
+
+    .overlay-menu__nav a {
+        display: block;
+        font-size: 20px;
+        font-weight: 500;
+        text-transform: uppercase;
+        line-height: 1.2;
+        color: var(--white);
+        text-decoration: none;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--gray);
+        transition: var(--transition-fast);
+    }
+
+    .overlay-menu__nav a:hover {
+        color: var(--green-light);
+    }
+
+    .overlay-menu__partner {
+        display: none;
+    }
+
+    .overlay-catalog {
+        display: block;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--black);
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 0 30px;
+        overflow-y: auto;
+        z-index: 2000;
+    }
+
+    .overlay-catalog.active {
+        transform: translateX(0);
+    }
+
+    .overlay-catalog__close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        left: auto;
+        width: 44px;
+        height: 44px;
+        background: var(--black);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .overlay-catalog__close:hover {
+        background: var(--green);
+    }
+
+    .overlay-catalog__close img {
+        width: 16px;
+        height: 16px;
+    }
+
+    .overlay-catalog__content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 40px;
+        padding: 0;
+        margin-top: 100px;
+        padding-bottom: 60px;
+    }
+
+    .overlay-catalog__col {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        flex: 1 1 calc(50% - 20px);
+        min-width: 280px;
+    }
+
+    .catalog-section {
+        position: relative;
+    }
+
+    .catalog-section__title {
+        font-size: 20px;
+        font-weight: 500;
+        text-transform: uppercase;
+        line-height: 1.2;
+        color: var(--white);
+        margin-bottom: 16px;
+    }
+
+    .catalog-section__title a {
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .catalog-section__title a:hover {
+        color: var(--green-light);
+    }
+
+    .catalog-section__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .catalog-section__list li {
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .catalog-section__list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .catalog-section__list a {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .catalog-section__list a:hover {
+        color: var(--green-light);
+    }
+}

@@ -1,0 +1,19 @@
+// Брейкпоинты проекта (из твоего кода)
+$bp-mobile:        480px;
+$bp-tablet-min:    481px;
+$bp-tablet:        768px;
+$bp-laptop-min:    769px;
+$bp-laptop:        1023px;
+$bp-desktop-min:   1024px;
+$bp-desktop:       1280px;
+$bp-wide:          1919px;
+$bp-wide-min:      1920px;
+
+// Опорные точки для "резиновых" значений (fluid)
+$fluid-min: 1024px;   // нижняя граница диапазона clamp
+$fluid-max: 1920px;   // верхняя граница
+
+:root {
+  --red:    #DC3545;
+  --orange: #F0821E;
+}

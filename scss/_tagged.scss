@@ -1,0 +1,233 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   СТРАНИЦА ТЭГА (tagged.html)
+============================================ */
+
+/* Карточки на всю ширину. Колонки по аналогии с category.html.
+   База (от 1280) — 6 колонок. */
+.tagged-products .products__cards--catalog {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+/* 1024–1280 : 4 колонки */
+@include between(1024px, 1280px) {
+    .tagged-products .products__cards--catalog {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 600–1024 : 3 колонки */
+@include between(600px, 1024px) {
+    .tagged-products .products__cards--catalog {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ≤600 : 2 колонки */
+@include upto(600px) {
+    .tagged-products .products__cards--catalog {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+/* Обнуляем нижний padding страницы и margin футера ТОЛЬКО на tagged,
+   чтобы отступ до футера задавался ровно один раз — на пагинации. */
+.catalog-page:has(.tagged-products) {
+    padding-bottom: 0;
+}
+.catalog-page:has(.tagged-products) + .footer {
+    margin-top: 0;
+}
+
+/* Отступ пагинация → футер: 100px (320) → 250px (1920), плавно */
+.pagination {
+    margin-bottom: clamp(100px, calc(100px + 150 * (100vw - 320px) / 1600), 250px);
+}
+
+/* ============================================
+   ПАГИНАЦИЯ
+============================================ */
+
+
+.pagination {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 80px;
+    margin-bottom: clamp(100px, calc(100px + 150 * (100vw - 320px) / 1600), 250px);
+}
+
+.pagination__btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    border: 1px solid var(--gray-light);
+    background: var(--white);
+    color: var(--white);          /* цифры белые по ТЗ */
+    cursor: pointer;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+/* Активная числовая кнопка (чёрная, hover — зелёная) */
+.pagination__btn--page {
+    background: var(--black);
+    border-color: var(--black);
+}
+.pagination__btn--page:hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+/* Текущая страница — неактивна, фон серый */
+.pagination__btn--current {
+    background: var(--gray-light);
+    border-color: var(--gray-light);
+    color: var(--white);
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Кнопка диапазона "..." — неактивна, белый фон, чёрный текст */
+.pagination__btn--dots {
+    background: var(--white);
+    border-color: var(--gray-light);
+    color: var(--black);
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Стрелки: белый фон, чёрная стрелка (CSS), толщина в 2 раза больше (4px) */
+.pagination__btn--arrow {
+    background: var(--white);
+    border-color: var(--gray-light);
+    position: relative;
+}
+.pagination__btn--arrow::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-top: 4px solid var(--black);
+    border-right: 4px solid var(--black);
+    transition: border-color var(--transition-fast);
+}
+.pagination__btn--prev::before  { transform: rotate(-135deg); margin-left: 3px; }
+.pagination__btn--next::before  { transform: rotate(45deg);  margin-right: 3px; }
+
+/* Активная стрелка: hover — зелёный фон, белая стрелка */
+.pagination__btn--arrow:not(:disabled):hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+.pagination__btn--arrow:not(:disabled):hover::before {
+    border-color: var(--white);
+}
+
+/* Неактивная стрелка (disabled) */
+.pagination__btn--arrow:disabled {
+    cursor: default;
+    background: var(--white);
+    border-color: var(--gray-light);
+    opacity: 0.5;
+}
+.pagination__btn--arrow:disabled::before {
+    border-color: var(--gray-light);
+}
+
+.pagination__btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ---- АДАПТИВ ПАГИНАЦИИ ---- */
+@include mobile {          // ≤480
+
+}
+@include tablet {          // 481–768
+    .pagination { margin-top: 50px; }
+}
+
+/* Кнопки меньше на 320–768 */
+@include upto(768px) {
+    .pagination {
+        gap: 5px;
+    }
+    .pagination__btn {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+    /* стрелки чуть уменьшим внутренний уголок под кнопку 30px */
+    .pagination__btn--arrow::before {
+        width: 7px;
+        height: 7px;
+        border-top-width: 3px;
+        border-right-width: 3px;
+    }
+
+   .catalog-page.tagged-page .catalog-head {
+    margin-bottom: clamp(30px, calc(30px + 20 * (100vw - 320px) / 448), 50px);
+}
+}
+
+/* ============================================
+   СТРАНИЦА ИЗБРАННОЕ (fav.html)
+   Наследует раскладку карточек от .tagged-products.
+============================================ */
+
+/* Кнопка "Скачать подборку в Excel" — ПОД заголовком.
+   Чёрная, при ховере зелёная (как все кнопки сайта). */
+.fav-head__excel {
+  display: none;               /* по умолчанию (гость) — скрыта */
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  margin-top: 30px;            /* отступ от заголовка */
+  background: var(--black);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+.fav-head__excel:hover { background: var(--green); }
+.fav-head__excel:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Показываем кнопку только залогиненным (inline-flex — центрирует текст) */
+body.is-auth .fav-head__excel { display: inline-flex; }
+
+/* Отступ до футера на fav делаем сам (пагинации нет).
+   На tagged он задавался пагинацией. */
+.catalog-page:has(.fav-products) {
+  padding-bottom: 0;
+}
+.catalog-page:has(.fav-products) + .footer {
+  margin-top: 0;
+}
+.fav-products {
+  margin-bottom: clamp(100px, calc(100px + 150 * (100vw - 320px) / 1600), 250px);
+}
+
+/* Адаптив заголовка кнопки — как на tagged ≤768 */
+@include upto(768px) {
+  .fav-head__excel {
+    font-size: clamp(12px, calc(12px + 4 * (100vw - 320px) / 448), 16px);
+    margin-bottom: clamp(20px, calc(20px + 10 * (100vw - 320px) / 448), 30px);
+  }
+}

@@ -1,0 +1,437 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   PRODUCTS SECTIONS
+============================================ */
+.products {
+    margin-bottom: clamp(100px, 6.25vw, 120px);
+}
+
+.products__title {
+    font-size: clamp(28px, 5vw, 72px);
+    font-weight: 500;
+    margin-bottom: clamp(15px, 3vw, 60px);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.products__banner {
+    margin-bottom: clamp(10px, 1vw, 20px);
+}
+
+.products__banner img {
+    width: 100%;
+    aspect-ratio: 1720 / 650;   /* высота сама посчитается */
+    object-fit: cover;
+    display: block;
+}
+
+/* Строка: промо + карточки */
+.products__row {
+    display: flex;
+    gap: clamp(15px, 1vw, 20px);
+    align-items: flex-start;
+}
+
+/* ============================================
+   СЕТКА КАРТОЧЕК — grid с числом колонок через --cols
+   Меняем --cols в медиа — и всё. Больше ничего трогать не надо.
+============================================ */
+.products__cards {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
+    gap: clamp(15px, 1vw, 20px);
+}
+
+/* ============================================
+   PRODUCT CARD — резиновая, без фикс. ширины
+============================================ */
+.product-card {
+    width: 100%;
+    aspect-ratio: 270 / 480;
+    background: var(--card-bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    container-type: inline-size;   /* ← карточка = контейнер для cqw */
+}
+
+.product-card__img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5.5cqw;              /* ~15px при 270 */
+    flex-shrink: 0;
+}
+
+.product-card__model {
+    font-size: 6.5cqw;            /* ~10px */
+    font-weight: 400;
+    color: var(--gray);
+    padding: 0 5.5cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 7.4cqw;           /* ~20px — поправишь по вкусу */
+}
+
+.product-card__title {
+    font-size: 7cqw;            /* ~14px */
+    font-weight: 600;
+    margin-top: 1.85cqw;          /* ~5px */
+    padding: 0 5.5cqw;
+    text-transform: uppercase;
+    line-height: 1.25;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+     line-clamp: 3; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+     max-height: calc(7cqw * 1.25 * 3);
+
+    /* буфер = высота кнопок(14.8) + отступ снизу(5.5) + защита(10px) */
+    margin-bottom: calc(14.8cqw + 5.5cqw + 10px);
+}
+
+
+.product-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+
+
+
+.product-card__title a { text-decoration: none; color: inherit; }
+.product-card__title a:hover { color: var(--green); }
+
+.product-card__buttons {
+    position: absolute;
+    bottom: 5.5cqw;              /* ~15px */
+    left: 5.5cqw;
+    right: 5.5cqw;
+    display: flex;
+    gap: 2px;
+    height: 14.8cqw;             /* ~40px — фиксируем высоту зоны кнопок */
+}
+
+.product-card__btn--price {
+    flex: 1;
+    min-width: 0;
+    height: 14.8cqw;             /* ~40px */
+    background: var(--black);
+    color: var(--white);
+    font-size: 6cqw;             /* ~10.8px — влезает на любой ширине */
+    font-weight: 600;
+    transition: var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2cqw;
+}
+
+.product-card__btn--price:hover { background: var(--green); }
+.product-card__btn--price:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.product-card__btn--like {
+    width: 14.8cqw;
+    height: 14.8cqw;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.product-card__btn--like img {
+    width: 7.4cqw;               /* было 20px → теперь пропорция к кнопке */
+    height: 7.4cqw;
+    transition: none;
+}
+
+.product-card__btn--like:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+
+/* ============================================
+   ПРОМО-СЛАЙДЕР В РЯДУ + РАСКЛАДКА РЯДА (десктоп ≥1024)
+============================================ */
+
+.products__promo--slider {
+    flex-shrink: 0;
+    align-self: flex-start;   /* было stretch — убираем растягивание */
+    width: clamp(481px, 50vw, 850px);  /* нормальная ширина на десктопе */
+    max-width: 850px;
+    height: auto;             /* ← КЛЮЧЕВОЕ: сбрасываем 480px из первого правила */
+    aspect-ratio: 850 / 480;
+    position: relative;       /* нужно для absolute-слайдов */
+    overflow: hidden;
+}
+.promo-slider,
+.promo-slider__slide {
+    width: 100%;
+    height: 100%;
+}
+
+.promo-slider__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* >1280 — 3 карточки рядом */
+@media (min-width: 1281px) {
+    .products__row:not(.obs__row):not(.products__row--recent) .products__cards {
+        --cols: 3;
+    }
+}
+
+/* Хиты: карточки слева, промо справа — меняем порядок */
+.products--hits .products__cards { order: 0; }
+.products--hits .products__promo--slider { order: 1; }
+
+// ============================================================
+//   АДАПТИВ PRODUCTS
+//   База (≥1281) уже резиновая: grid + --cols + aspect-ratio.
+//   Здесь только меняем число колонок и раскладку ряда.
+// ============================================================
+
+// Шорткат: только обычные ряды (НЕ obs / НЕ recent)
+$normal-row: '.products__row:not(.obs__row):not(.products__row--recent)';
+
+// ---------- ≤480 : промо сверху, карточки 2 в ряд ----------
+@include mobile {
+    .products {
+        margin-top: 50px;
+        margin-bottom: 0;
+    }
+
+    .products .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .products__title {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .products__banner {
+        margin-bottom: 10px;
+    }
+    .products__banner img {
+        aspect-ratio: 290 / 200;
+    }
+
+    // ряд → колонка, промо сверху
+    .products__row {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .products .products__promo--slider {
+        order: 1;
+        width: 100%;
+        aspect-ratio: 290 / 163;
+        margin-bottom: 10px;
+    }
+
+    .products__cards {
+        order: 2;
+        gap: 10px;
+    }
+
+    // обычные ряды: 2 карточки, остальные прячем
+    #{$normal-row} .products__cards { --cols: 2; }
+    #{$normal-row} .product-card:nth-child(n+3) { display: none; }
+
+    // хиты: промо тоже сверху (перебиваем base order)
+    .products--hits .products__promo--slider { order: 1; }
+    .products--hits .products__cards { order: 2; }
+}
+
+// ---------- 481–768 : промо сверху, карточки 2 в ряд ----------
+@include tablet {
+    .products {
+        margin-top: 50px;
+        margin-bottom: 0;
+    }
+
+    .products .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .products__title {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .products__banner {
+        margin-bottom: 15px;
+    }
+    .products__banner img {
+        aspect-ratio: auto;
+        height: 310px;
+    }
+
+    .products__row {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .products__promo--slider {
+        order: 1;
+        width: 100%;
+        aspect-ratio: 290 / 163;
+        margin-bottom: 15px;
+    }
+
+    .products__cards {
+        order: 2;
+        gap: 15px;
+    }
+
+    #{$normal-row} .products__cards { --cols: 2; }
+    #{$normal-row} .product-card:nth-child(n+3) { display: none; }
+
+    .products--hits .products__promo--slider { order: 1; }
+    .products--hits .products__cards { order: 2; }
+}
+
+// ---------- 769–849 : промо сверху на всю ширину, карточки 3 в ряд ----------
+@include between(769px, 849px) {
+    .products {
+        margin-top: 100px;
+        margin-bottom: 0;
+    }
+
+    .products .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .products__title {
+        font-size: clamp(36px, calc(36px + 12 * (100vw - 769px) / 254), 48px);
+        margin-bottom: 20px;
+    }
+
+    .products__banner {
+        margin-bottom: 15px;
+    }
+    .products__banner img {
+        aspect-ratio: auto;
+        height: clamp(310px, calc(310px + 59 * (100vw - 769px) / 254), 369px);
+    }
+
+    .products__row {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .products__promo--slider {
+        order: 1;
+        width: 100%;
+        aspect-ratio: 290 / 163;
+        margin-bottom: 15px;
+    }
+
+    .products__cards {
+        order: 2;
+        gap: 15px;
+    }
+
+    #{$normal-row} .products__cards { --cols: 3; }
+    // все 3 карточки видны — ничего не прячем
+}
+
+// ---------- 850–1280 : промо РЯДОМ, 2 карточки, всё масштабируется ----------
+@include between(850px, 1280px) {
+    .products {
+        margin-top: 100px;
+        margin-bottom: 0;
+    }
+    .products .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+    .products__title {
+        font-size: clamp(36px, calc(36px + 12 * (100vw - 769px) / 254), 48px);
+        margin-bottom: 20px;
+    }
+    .products__banner {
+        margin-bottom: 15px;
+    }
+    .products__banner img {
+        aspect-ratio: auto;
+        height: clamp(310px, calc(310px + 59 * (100vw - 769px) / 254), 369px);
+    }
+
+    // ряд в строку
+    .products__row {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: clamp(15px, 1.5vw, 20px);
+    }
+
+    // промо: резиновая ШИРИНА, пропорция железная
+ .products__promo--slider {
+    flex: 0 1 auto;
+    width: clamp(481px, 50vw, 850px);
+    max-width: 850px;
+    height: auto;
+    aspect-ratio: 850 / 480;
+    align-self: flex-start;
+}
+
+    // карточки: 2 в ряд, тянутся
+    #{$normal-row} .products__cards {
+        flex: 1 1 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+        --cols: 2;
+        gap: clamp(12px, 1vw, 20px);
+    }
+
+    // ровно 2 карточки
+    #{$normal-row} .product-card:nth-child(-n+2) { display: flex; }
+    #{$normal-row} .product-card:nth-child(n+3)  { display: none; }
+
+    #{$normal-row} .product-card {
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: 270 / 480;
+    }
+
+    // хиты: карточки слева, промо справа
+    .products--hits .products__cards { order: 0; }
+    .products--hits .products__promo--slider { order: 1; }
+}
+
+// ---------- ≤480 : отмена hover у "лайка" (тач) ----------
+@include mobile {
+    .product-card__btn--like:hover img {
+        content: normal;
+    }
+
+    .product-card__btn--like:hover {
+        background: var(--black);
+    }
+}

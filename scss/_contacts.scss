@@ -1,0 +1,186 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   СТРАНИЦА "КОНТАКТЫ" (contacts.html)
+============================================ */
+
+.contacts-page {
+    padding-top: 175px;                  /* шапка 125 + 50 */
+    padding-bottom: 150px;
+}
+
+/* ---- ЗАГОЛОВОК + РЕКВИЗИТЫ (как profile-head) ---- */
+.contacts-head {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.contacts-head__title {
+    font-size: 72px;
+    font-weight: 500;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--black);
+    margin: 0 0 24px;
+}
+.contacts-head__line {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--black);
+    margin: 6px 0;
+}
+.contacts-head__sep {
+    color: var(--gray-light);
+    margin: 0 8px;
+}
+.contacts-head__link {
+    color: var(--green);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+.contacts-head__link:hover { color: var(--green-light); }
+.contacts-head__link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ---- ПЕРЕКЛЮЧАТЕЛЬ ОФИС / СКЛАД ---- */
+.contacts-toggle {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 30px;
+}
+.contacts-toggle__btn {
+    min-width: 160px;
+    height: 50px;
+    padding: 0 24px;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+/* Неактивная (нажатая по умолчанию) кнопка — чёрная, при ховере зелёная */
+.contacts-toggle__btn:hover { background: var(--green); }
+.contacts-toggle__btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+/* Активная (выбранная) — серая, неактивна, курсор обычный */
+.contacts-toggle__btn.is-active {
+    background: var(--gray);
+    color: var(--white);
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ---- КАРТА ---- */
+.contacts-map {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: var(--card-bg);
+    overflow: hidden;
+}
+.contacts-map:empty::before {
+    content: 'Карта загружается…';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--gray);
+    font-size: 16px;
+}
+/* Подсказка "зажмите Ctrl" при скролле без Ctrl */
+.contacts-map::after {
+    content: 'Зажмите Ctrl (Cmd) + колесо мыши для масштабирования';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .45);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+.contacts-map.show-hint::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================================
+   АДАПТИВ CONTACTS
+============================================================ */
+
+/* 1024–1919 : шапка fluid 76→125 */
+@include desktop-fluid {
+    .contacts-page { padding-top: fluid(126px, 175px); }
+    .contacts-head__title { font-size: fluid(40px, 72px); }
+    .contacts-map { height: fluid(360px, 500px); }
+}
+
+/* 769–1023 (laptop) : шапка 90px */
+@include laptop {
+    .contacts-page {
+        padding-top: 130px;
+        padding-bottom: 100px;
+    }
+    .contacts-head { margin-bottom: 40px; }
+    .contacts-head__title { font-size: 40px; }
+    .contacts-map { height: 400px; }
+}
+
+/* 481–768 (tablet) : шапка 180px */
+@include tablet {
+    .contacts-page .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .contacts-page {
+        padding-top: 205px;
+        padding-bottom: 80px;
+    }
+    .contacts-head { margin-bottom: 30px; }
+    .contacts-head__title { font-size: 32px; margin-bottom: 20px; }
+    .contacts-head__line { font-size: 15px; }
+
+    .contacts-toggle__btn { flex: 1; min-width: 0; }
+
+    .contacts-map { height: 350px; }
+}
+
+/* ≤480 (mobile) : шапка 160px */
+@include mobile {
+    .contacts-page {
+        padding-top: 180px;
+        padding-bottom: 60px;
+    }
+    .contacts-head { margin-bottom: 25px; }
+    .contacts-head__title { font-size: 26px; margin-bottom: 18px; }
+    .contacts-head__line { font-size: 14px; }
+    .contacts-head__sep {
+        display: block;
+        height: 0;
+        margin: 2px 0;
+        font-size: 0;
+    }
+
+    .contacts-toggle__btn { height: 46px; font-size: 15px; padding: 0 12px; }
+
+    .contacts-map { height: 300px; }
+    .contacts-map::after { font-size: 15px; }
+}

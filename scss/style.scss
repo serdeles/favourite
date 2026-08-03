@@ -1,0 +1,24 @@
+// Порядок ВАЖЕН
+
+@use 'base';
+@use 'header';
+@use 'search';
+@use 'modal';
+@use 'slider';
+@use 'products';
+@use 'sections';      
+@use 'categories';      
+@use 'responsive';
+@use 'category';
+@use 'category-banner';
+@use 'tagged';   
+@use 'overlay';
+@use 'product';
+@use 'auth';
+@use 'profile'; 
+@use 'cart'; 
+@use 'shops';
+@use "services";
+@use "policy";
+@use "contacts";
+@use 'forms';

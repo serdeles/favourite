@@ -1,0 +1,42 @@
+@use 'abstracts/mixins' as *;
+
+/* ============================================
+   БАННЕР В КАТАЛОГЕ (category-banner.html)
+   Баннер — сверху правой колонки (.catalog-products),
+   над карточками. Ширина = ширине зоны карточек (100%).
+   Отступ баннер → карточки = отступу между карточками (gap).
+   ≤768 — подменяется на мобильную картинку через <picture>.
+============================================ */
+
+.catalog-banner {
+    display: block;
+    width: 100%;                        /* = ширине колонки карточек */
+    margin: 0 0 clamp(15px, 1vw, 20px); /* = gap карточек (.products__cards) */
+}
+
+.catalog-banner picture {
+    display: block;
+    width: 100%;
+}
+
+.catalog-banner img {
+    display: block;
+    width: 100%;
+    height: auto;                       /* пропорциональное масштабирование */
+}
+
+/* Планшет 481–768: gap карточек = 20px (см. .products__cards--catalog) */
+@include tablet {
+    .catalog-banner {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 20px;
+    }
+}
+
+/* ≤600: gap карточек = 15px (см. _tagged/category ≤600) */
+@include upto(600px) {
+    .catalog-banner {
+        margin-bottom: 20px;   /* на этих ширинах у catalog gap остаётся 20px */
+    }
+}

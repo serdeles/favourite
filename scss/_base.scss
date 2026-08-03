@@ -1,0 +1,92 @@
+@use 'abstracts/mixins' as *;
+
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #212529;
+    --green: #00B28B;
+    --green-light: #00CC9F;
+    --gray: #6C757D;
+    --gray-light: #CED4DA;
+    --card-bg: #F2F5F7;
+    --white: #FFFFFF;
+    --transition-fast: 0.2s ease;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--black);
+    background-color: var(--white);
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1720px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+// ===== АДАПТИВ CONTAINER =====
+
+@include desktop-fluid {          // 1024–1919
+    .container {
+        width: 100%;
+        padding-left: fluid(24px, 100px);
+        padding-right: fluid(24px, 100px);
+    }
+}
+
+@include laptop {                 // 769–1023
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 24px;
+        padding-right: 24px;
+        margin: 0;
+    }
+}
+
+@include tablet {                 // 481–768
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        margin: 0;
+    }
+}
+
+@include mobile {                 // ≤480
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+        margin: 0;
+    }
+}
